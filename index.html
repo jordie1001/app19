@@ -32,13 +32,18 @@
             font-family: 'Montserrat', sans-serif;
         }
 
-        body {
+        html, body {
             background-color: var(--bg-main);
             color: var(--text-main);
-            display: flex;
-            flex-direction: row;
             min-height: 100vh;
             width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: row;
         }
 
         aside.sidebar {
@@ -54,6 +59,7 @@
             position: sticky;
             top: 0;
             height: 100vh;
+            flex-shrink: 0;
         }
 
         .brand-box {
@@ -86,29 +92,31 @@
         .nav-btn {
             width: 100%;
             text-align: left;
-            background: transparent;
-            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 12px 14px;
             border-radius: 12px;
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 0.86rem;
+            font-weight: 700;
             color: var(--sidebar-text);
             cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
         .nav-btn:hover {
-            background-color: rgba(255, 255, 255, 0.06);
+            background-color: rgba(255, 255, 255, 0.1);
         }
 
         .nav-btn.active {
             background-color: var(--groga);
+            border-color: var(--groga);
             color: #1f1c16;
             font-weight: 800;
         }
 
         .nav-btn.super-mode.active {
             background-color: var(--olive);
+            border-color: var(--olive);
             color: #f9fcf9;
         }
 
@@ -144,8 +152,51 @@
             flex: 1;
             padding: 24px 28px;
             min-width: 0;
+            max-width: 100%;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .exit-banner {
+            display: none;
+            background-color: var(--rust);
+            color: #fffaf5;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .exit-banner.visible {
+            display: flex;
+        }
+
+        .exit-banner-text {
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        .exit-banner-sub {
+            font-size: 0.76rem;
+            font-weight: 600;
+            opacity: 0.92;
+            margin-top: 2px;
+        }
+
+        .btn-dismiss-alert {
+            background-color: rgba(255, 250, 245, 0.18);
+            color: #fffaf5;
+            border: 1px solid rgba(255, 250, 245, 0.45);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
         .view-section {
@@ -153,6 +204,7 @@
             flex-direction: column;
             gap: 20px;
             flex: 1;
+            min-width: 0;
         }
 
         .view-section.active {
@@ -182,6 +234,7 @@
             color: var(--text-muted);
         }
 
+        /* Calendari gràfic natiu */
         .calendar-toolbar {
             display: flex;
             justify-content: space-between;
@@ -215,13 +268,6 @@
             color: var(--groga);
         }
 
-        .auth-helper-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
         .btn-secondary-design {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -244,56 +290,111 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            padding: 16px;
+            padding: 20px;
             box-shadow: var(--shadow);
-            flex: 1;
-            min-height: 440px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
-        .calendar-status-bar {
-            background-color: var(--tile-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-muted);
+        .cal-period-header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
             flex-wrap: wrap;
         }
 
-        .status-badge {
-            background-color: var(--groga-soft);
-            color: var(--text-main);
+        .cal-period-title {
+            font-size: 1.05rem;
             font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .cal-nav-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .cal-grid-month {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .cal-weekday {
+            text-align: center;
             font-size: 0.74rem;
-            padding: 4px 10px;
-            border-radius: 999px;
+            font-weight: 800;
+            color: var(--text-muted);
+            padding: 4px 0;
         }
 
-        .calendar-frame-wrap {
-            flex: 1;
-            min-height: 360px;
-            border-radius: 14px;
-            overflow: hidden;
+        .cal-day-cell {
+            background-color: var(--tile-bg);
             border: 1px solid var(--border-color);
-            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 8px;
+            min-height: 78px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        .calendar-frame-wrap iframe {
-            width: 100%;
-            height: 100%;
-            min-height: 360px;
-            border: 0;
-            display: block;
+        .cal-day-cell.today {
+            border-color: var(--groga);
+            background-color: var(--groga-soft);
         }
 
+        .cal-day-num {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .cal-event-pill {
+            background-color: var(--card-bg);
+            border-left: 3px solid var(--olive);
+            border-radius: 6px;
+            padding: 3px 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .cal-list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cal-event-row {
+            background-color: var(--tile-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--groga);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cal-event-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .cal-event-meta {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* COMPRAR */
         .shopping-layout {
             display: grid;
             grid-template-columns: 1.55fr 1fr;
@@ -307,6 +408,7 @@
             border-radius: 18px;
             padding: 20px;
             box-shadow: var(--shadow);
+            min-width: 0;
         }
 
         .panel-title {
@@ -336,12 +438,17 @@
             justify-content: center;
             gap: 8px;
             cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
+            touch-action: manipulation;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.08s ease;
         }
 
         .product-box:hover {
             background-color: var(--tile-hover);
             border-color: var(--groga);
+        }
+
+        .product-box:active {
+            transform: scale(0.98);
         }
 
         .product-box.selected {
@@ -362,11 +469,11 @@
         }
 
         .product-qty-badge {
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             font-weight: 800;
             color: var(--text-main);
             background-color: var(--card-bg);
-            padding: 2px 8px;
+            padding: 2px 9px;
             border-radius: 999px;
             border: 1px solid var(--border-color);
         }
@@ -473,8 +580,8 @@
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 6px 10px;
-            font-size: 0.76rem;
-            font-weight: 700;
+            font-size: 0.78rem;
+            font-weight: 800;
             color: var(--text-main);
             cursor: pointer;
         }
@@ -483,6 +590,7 @@
             color: var(--rust);
         }
 
+        /* LLISTA COMPRA ordenada per tipus de producte */
         .super-toolbar {
             display: flex;
             justify-content: space-between;
@@ -491,12 +599,28 @@
             flex-wrap: wrap;
         }
 
+        .super-groups {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 780px;
+            width: 100%;
+        }
+
+        .super-group-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+
         .super-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            max-width: 760px;
-            width: 100%;
+            gap: 9px;
         }
 
         .super-item {
@@ -505,8 +629,8 @@
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 16px 18px;
-            min-height: 68px;
+            padding: 15px 18px;
+            min-height: 66px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -561,7 +685,7 @@
         }
 
         .super-item-name {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 800;
             color: var(--text-main);
         }
@@ -572,7 +696,7 @@
         }
 
         .super-item-sub {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: var(--text-muted);
             margin-top: 2px;
@@ -605,123 +729,6 @@
             font-weight: 600;
         }
 
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(34, 32, 29, 0.38);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 50;
-            padding: 18px;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-card {
-            width: 100%;
-            max-width: 400px;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: 0 18px 42px rgba(34, 32, 29, 0.18);
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .modal-header-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .modal-icon {
-            font-size: 2rem;
-            background-color: var(--tile-bg);
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-title {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .qty-stepper {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .qty-step-btn {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
-            background-color: var(--tile-bg);
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--text-main);
-            cursor: pointer;
-        }
-
-        .qty-input {
-            flex: 1;
-            height: 52px;
-            text-align: center;
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            background-color: #ffffff;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--text-main);
-            outline: none;
-        }
-
-        .qty-input:focus {
-            border-color: var(--groga);
-        }
-
-        .modal-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 4px;
-        }
-
-        .btn-cancel {
-            flex: 1;
-            background-color: var(--tile-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 13px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-
-        .btn-accept {
-            flex: 1.4;
-            background-color: var(--olive);
-            border: none;
-            border-radius: 12px;
-            padding: 13px;
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: #f9fcf9;
-            cursor: pointer;
-        }
-
         .placeholder-note {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -752,18 +759,18 @@
                 position: sticky;
                 top: 0;
                 z-index: 20;
-                padding: 12px 14px;
+                padding: 12px 12px 14px;
                 border-right: none;
                 border-bottom: 1px solid var(--sidebar-border);
                 gap: 10px;
             }
 
             .brand-box {
-                padding: 0;
+                padding: 0 2px;
                 border-bottom: none;
                 margin-bottom: 0;
                 display: flex;
-                align-items: baseline;
+                align-items: center;
                 justify-content: space-between;
             }
 
@@ -776,20 +783,19 @@
             }
 
             .nav-list {
-                flex-direction: row;
-                overflow-x: auto;
-                gap: 6px;
-                padding-bottom: 2px;
-                -webkit-overflow-scrolling: touch;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
             }
 
             .nav-btn {
-                width: auto;
-                flex: 0 0 auto;
-                padding: 9px 12px;
-                font-size: 0.8rem;
-                border-radius: 10px;
-                white-space: nowrap;
+                width: 100%;
+                text-align: center;
+                padding: 11px 10px;
+                font-size: 0.78rem;
+                border-radius: 11px;
+                background-color: rgba(255, 255, 255, 0.07);
+                border: 1px solid rgba(255, 255, 255, 0.14);
             }
 
             .sidebar-footer {
@@ -802,12 +808,12 @@
 
             .btn-exit-alert {
                 width: auto;
-                padding: 8px 12px;
-                font-size: 0.72rem;
+                padding: 9px 14px;
+                font-size: 0.74rem;
             }
 
             main.content {
-                padding: 16px;
+                padding: 16px 14px;
             }
 
             .page-header h1 {
@@ -827,23 +833,12 @@
                 padding: 12px 16px;
             }
 
-            .cart-row {
-                flex-direction: column;
-                align-items: stretch;
+            .cal-grid-month {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            .cart-actions {
-                justify-content: flex-end;
-            }
-
-            .calendar-card {
-                min-height: 360px;
-                padding: 12px;
-            }
-
-            .calendar-frame-wrap,
-            .calendar-frame-wrap iframe {
-                min-height: 300px;
+            .cal-weekday {
+                display: none;
             }
         }
     </style>
@@ -854,13 +849,13 @@
         <div>
             <div class="brand-box">
                 <div class="brand-name">CASAGROGA</div>
-                <span class="brand-tagline">Entrada i mòbil</span>
+                <span class="brand-tagline">Família i supermercat</span>
             </div>
             <nav class="nav-list" aria-label="Navegació principal">
-                <button class="nav-btn" data-view="home" onclick="switchView('home')">Inici</button>
-                <button class="nav-btn active" data-view="shopping" onclick="switchView('shopping')">Llista de la compra</button>
-                <button class="nav-btn super-mode" data-view="supermarket" onclick="switchView('supermarket')">Només compra</button>
-                <button class="nav-btn" data-view="calendar" onclick="switchView('calendar')">Calendari família</button>
+                <button class="nav-btn" data-view="home" onclick="switchView('home')">INICI</button>
+                <button class="nav-btn active" data-view="shopping" onclick="switchView('shopping')">COMPRAR</button>
+                <button class="nav-btn super-mode" data-view="supermarket" onclick="switchView('supermarket')">LLISTA COMPRA</button>
+                <button class="nav-btn" data-view="calendar" onclick="switchView('calendar')">CALENDARI</button>
             </nav>
         </div>
 
@@ -871,29 +866,39 @@
     </aside>
 
     <main class="content">
+        <div class="exit-banner" id="exit-banner" role="alert">
+            <div>
+                <div class="exit-banner-text" id="exit-banner-msg">Avís de sortida rebut</div>
+                <div class="exit-banner-sub" id="exit-banner-time"></div>
+            </div>
+            <button type="button" class="btn-dismiss-alert" onclick="dismissExitAlert()">Tancar</button>
+        </div>
+
+        <!-- INICI -->
         <section id="view-home" class="view-section">
             <div class="page-header">
                 <h1>CASAGROGA</h1>
-                <span>Visió general</span>
+                <span>Panell familiar</span>
             </div>
             <div class="placeholder-note">
-                Sincronització en temps real de la llista de la compra activada amb Firebase.
+                Prem <strong>COMPRAR</strong> per sumar productes d'un toc, <strong>LLISTA COMPRA</strong> per recórrer el supermercat ordenada per tipus de producte, o <strong>CALENDARI</strong> per veure els esdeveniments.
             </div>
         </section>
 
+        <!-- COMPRAR (afegir àgil d'un toc, sense finestra emergent) -->
         <section id="view-shopping" class="view-section active">
             <div class="page-header">
-                <h1>Llista de la compra</h1>
+                <h1>COMPRAR</h1>
                 <span id="shopping-summary">0 productes a demanar</span>
             </div>
 
             <div class="shopping-layout">
                 <div class="panel">
-                    <div class="panel-title">Productes quotidians</div>
+                    <div class="panel-title">Productes quotidians (prem per sumar)</div>
                     <div class="everyday-grid" id="everyday-grid"></div>
 
                     <div class="sporadic-box">
-                        <div class="panel-title">Compra esporàdica o no freqüent</div>
+                        <div class="panel-title">Compra esporàdica</div>
                         <form class="sporadic-form" onsubmit="handleSporadicSubmit(event)">
                             <input
                                 type="text"
@@ -908,140 +913,139 @@
                 </div>
 
                 <div class="panel">
-                    <div class="panel-title">A comprar</div>
+                    <div class="panel-title">Resum a comprar</div>
                     <div class="cart-list" id="cart-list"></div>
                 </div>
             </div>
         </section>
 
+        <!-- LLISTA COMPRA (supermercat, ordenada per tipus de producte) -->
         <section id="view-supermarket" class="view-section">
             <div class="page-header">
-                <h1>Només compra</h1>
+                <h1>LLISTA COMPRA</h1>
                 <span id="super-progress">0 / 0 agafats</span>
             </div>
 
             <div class="super-toolbar">
                 <span style="font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">
-                    Toca cada producte en agafar-lo per tatxar-lo.
+                    Ordenada per tipus de producte. Toca per tatxar.
                 </span>
                 <button type="button" class="btn-secondary-design" onclick="clearCheckedItems()">
                     Esborrar tatxats
                 </button>
             </div>
 
-            <div class="super-list" id="super-list"></div>
+            <div class="super-groups" id="super-groups"></div>
         </section>
 
+        <!-- CALENDARI GRÀFIC NATIU (només visualització) -->
         <section id="view-calendar" class="view-section">
             <div class="page-header">
-                <h1>Calendari de la família</h1>
+                <h1>CALENDARI</h1>
                 <span>Només visualització</span>
             </div>
 
             <div class="calendar-toolbar">
                 <div class="mode-switch" role="group" aria-label="Vista del calendari">
                     <button type="button" class="mode-btn" data-mode="DAY" onclick="setCalendarMode('DAY')">Dia</button>
-                    <button type="button" class="mode-btn active" data-mode="WEEK" onclick="setCalendarMode('WEEK')">Setmana</button>
-                    <button type="button" class="mode-btn" data-mode="MONTH" onclick="setCalendarMode('MONTH')">Mensual</button>
+                    <button type="button" class="mode-btn" data-mode="WEEK" onclick="setCalendarMode('WEEK')">Setmana</button>
+                    <button type="button" class="mode-btn active" data-mode="MONTH" onclick="setCalendarMode('MONTH')">Mensual</button>
                 </div>
 
-                <div class="auth-helper-bar">
-                    <a
-                        class="btn-secondary-design"
-                        href="https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fembed%3Fsrc%3Dq7hema3qhbf475ptr3a4fuq7n0%2540group.calendar.google.com%26ctz%3DEurope%252FMadrid"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Iniciar sessió amb compte autoritzat
-                    </a>
-                    <button type="button" class="btn-secondary-design" onclick="reloadCalendarFrame()">
-                        Actualitzar vista
-                    </button>
-                </div>
+                <a
+                    class="btn-secondary-design"
+                    href="https://calendar.google.com/calendar/u/0/r"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Obrir Google Calendar
+                </a>
             </div>
 
             <div class="calendar-card">
-                <div class="calendar-status-bar">
-                    <span>Si no es veuen els esdeveniments, inicia sessió al navegador amb el compte que té permisos i prem <strong>Actualitzar vista</strong>.</span>
-                    <span class="status-badge" id="calendar-mode-label">Vista: Setmana</span>
+                <div class="cal-period-header">
+                    <div class="cal-period-title" id="cal-period-title">Esdeveniments familiars</div>
+                    <div class="cal-nav-group">
+                        <button type="button" class="btn-secondary-design" onclick="shiftCalendar(-1)">Anterior</button>
+                        <button type="button" class="btn-secondary-design" onclick="resetCalendarToday()">Avui</button>
+                        <button type="button" class="btn-secondary-design" onclick="shiftCalendar(1)">Següent</button>
+                    </div>
                 </div>
-                <div class="calendar-frame-wrap" id="calendar-frame-wrap"></div>
+                <div id="cal-body"></div>
             </div>
         </section>
     </main>
 
-    <div class="modal-backdrop" id="qty-modal" onclick="closeModalOnBackdrop(event)">
-        <div class="modal-card">
-            <div class="modal-header-row">
-                <div class="modal-icon" id="modal-icon">🛒</div>
-                <div>
-                    <div class="modal-title" id="modal-product-name">Producte</div>
-                    <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Indica la quantitat a demanar</div>
-                </div>
-            </div>
-
-            <div class="qty-stepper">
-                <button type="button" class="qty-step-btn" onclick="stepQuantity(-1)">-</button>
-                <input
-                    type="text"
-                    id="modal-qty-input"
-                    class="qty-input"
-                    value="1"
-                    onkeydown="handleModalKey(event)"
-                >
-                <button type="button" class="qty-step-btn" onclick="stepQuantity(1)">+</button>
-            </div>
-
-            <div class="modal-buttons">
-                <button type="button" class="btn-cancel" onclick="closeQuantityModal()">Cancel·lar</button>
-                <button type="button" class="btn-accept" onclick="acceptQuantity()">Acceptar</button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        const LOCAL_KEY = 'casagroga_compra_fallback_v1';
-        const CALENDAR_SRC = 'q7hema3qhbf475ptr3a4fuq7n0@group.calendar.google.com';
-        const CALENDAR_TZ = 'Europe/Madrid';
+        const LOCAL_KEY = 'casagroga_compra_v2';
+        const ALERT_LOCAL_KEY = 'casagroga_exit_alert_v1';
 
-        const MODE_LABELS = {
-            DAY: 'Dia',
-            WEEK: 'Setmana',
-            MONTH: 'Mensual'
-        };
-
-        const everydayProducts = [
-            { id: 'llet', name: 'Llet', icon: '🥛', defaultQty: '2' },
-            { id: 'ous', name: 'Ous', icon: '🥚', defaultQty: '1 dotzena' },
-            { id: 'pa', name: 'Pa', icon: '🥖', defaultQty: '1' },
-            { id: 'fruita', name: 'Fruita', icon: '🍎', defaultQty: '1' },
-            { id: 'verdures', name: 'Verdures', icon: '🥦', defaultQty: '1' },
-            { id: 'carn', name: 'Carn', icon: '🥩', defaultQty: '1' },
-            { id: 'peix', name: 'Peix', icon: '🐟', defaultQty: '1' },
-            { id: 'iogurts', name: 'Iogurts', icon: '🥣', defaultQty: '1 pack' },
-            { id: 'formatge', name: 'Formatge', icon: '🧀', defaultQty: '1' },
-            { id: 'oli', name: 'Oli', icon: '🫗', defaultQty: '1' },
-            { id: 'cafe', name: 'Cafè', icon: '☕', defaultQty: '1' },
-            { id: 'neteja', name: 'Neteja', icon: '🧼', defaultQty: '1' }
+        const CATEGORY_ORDER = [
+            'Làctics i ous',
+            'Forn i rebost',
+            'Fruita i verdura',
+            'Carn i peix',
+            'Neteja i llar',
+            'Altres'
         ];
 
-        window.shoppingItems = loadLocalItems();
-        window.firebaseSaveFn = null;
-        let pendingItem = null;
-        let currentCalendarMode = 'WEEK';
-        let calendarLoadedOnce = false;
+        const everydayProducts = [
+            { id: 'llet', name: 'Llet', icon: '🥛', category: 'Làctics i ous' },
+            { id: 'ous', name: 'Ous', icon: '🥚', category: 'Làctics i ous' },
+            { id: 'iogurts', name: 'Iogurts', icon: '🥣', category: 'Làctics i ous' },
+            { id: 'formatge', name: 'Formatge', icon: '🧀', category: 'Làctics i ous' },
+            { id: 'pa', name: 'Pa', icon: '🥖', category: 'Forn i rebost' },
+            { id: 'oli', name: 'Oli', icon: '🫒', category: 'Forn i rebost' },
+            { id: 'cafe', name: 'Cafè', icon: '☕', category: 'Forn i rebost' },
+            { id: 'fruita', name: 'Fruita', icon: '🍎', category: 'Fruita i verdura' },
+            { id: 'verdures', name: 'Verdures', icon: '🥦', category: 'Fruita i verdura' },
+            { id: 'carn', name: 'Carn', icon: '🥩', category: 'Carn i peix' },
+            { id: 'peix', name: 'Peix', icon: '🐟', category: 'Carn i peix' },
+            { id: 'neteja', name: 'Neteja', icon: '🧼', category: 'Neteja i llar' }
+        ];
+
+        // Esdeveniments d'exemple per a la vista gràfica del calendari (només visualització)
+        const sampleFamilyEvents = [
+            { dayOffset: 0, time: '18:00', title: 'Sopar familiar a casa', tag: 'Família' },
+            { dayOffset: 1, time: '17:30', title: 'Entrenament i extraescolars', tag: 'Agenda' },
+            { dayOffset: 3, time: '10:00', title: 'Compra setmanal i sortida', tag: 'Casa' },
+            { dayOffset: 5, time: '11:30', title: 'Trobada / activitat de cap de setmana', tag: 'Família' }
+        ];
+
+        function guessCategory(name) {
+            const found = everydayProducts.find(p => p.name.toLowerCase() === String(name).toLowerCase());
+            if (found) return found.category;
+            const n = String(name).toLowerCase();
+            if (/llet|ou|iogurt|formatge|mantega|nata/.test(n)) return 'Làctics i ous';
+            if (/pa|oli|cafè|cafe|arròs|arros|pasta|farina|sucre|galeta/.test(n)) return 'Forn i rebost';
+            if (/fruita|verdura|poma|plàtan|platano|tomaquet|tomàquet|ceba|patata|enciam/.test(n)) return 'Fruita i verdura';
+            if (/carn|pollastre|vedella|porc|peix|lluç|salmó|salmo/.test(n)) return 'Carn i peix';
+            if (/neteja|sabó|sabo|paper|fregaplats|lleixiu|espelma|piles/.test(n)) return 'Neteja i llar';
+            return 'Altres';
+        }
+
+        function guessIcon(name) {
+            const found = everydayProducts.find(p => p.name.toLowerCase() === String(name).toLowerCase());
+            return found ? found.icon : '🛍️';
+        }
 
         function normalizeItems(raw) {
             if (!raw) return [];
             const arr = Array.isArray(raw) ? raw : Object.values(raw);
             return arr
                 .filter(Boolean)
-                .map(item => ({
-                    name: String(item.name || ''),
-                    icon: String(item.icon || '🛍️'),
-                    quantity: String(item.quantity || '1'),
-                    done: Boolean(item.done)
-                }));
+                .map(item => {
+                    const name = String(item.name || '');
+                    const parsedCount = parseInt(item.count, 10);
+                    const count = !isNaN(parsedCount) && parsedCount > 0 ? parsedCount : 1;
+                    return {
+                        name,
+                        icon: String(item.icon || guessIcon(name)),
+                        category: String(item.category || guessCategory(name)),
+                        count,
+                        done: Boolean(item.done)
+                    };
+                });
         }
 
         function loadLocalItems() {
@@ -1058,6 +1062,13 @@
                 localStorage.setItem(LOCAL_KEY, JSON.stringify(window.shoppingItems));
             } catch (e) {}
         }
+
+        window.shoppingItems = loadLocalItems();
+        window.firebaseSaveFn = null;
+        window.firebaseAlertFn = null;
+
+        let currentCalendarMode = 'MONTH';
+        let calendarOffset = 0;
 
         window.applyRemoteItems = function(raw) {
             window.shoppingItems = normalizeItems(raw);
@@ -1076,7 +1087,7 @@
         function renderAllLists() {
             renderEverydayGrid();
             renderCartList();
-            renderSupermarketList();
+            renderSupermarketGroups();
         }
 
         function switchView(viewName) {
@@ -1086,17 +1097,54 @@
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.view === viewName);
             });
-
-            if (viewName === 'calendar' && !calendarLoadedOnce) {
-                loadCalendarFrame(currentCalendarMode);
-            }
             if (viewName === 'supermarket') {
-                renderSupermarketList();
+                renderSupermarketGroups();
+            }
+            if (viewName === 'calendar') {
+                renderNativeCalendar();
             }
         }
 
+        function showExitAlertBanner(alertObj) {
+            if (!alertObj || !alertObj.timestamp) return;
+            const banner = document.getElementById('exit-banner');
+            const msgEl = document.getElementById('exit-banner-msg');
+            const timeEl = document.getElementById('exit-banner-time');
+            if (!banner || !msgEl || !timeEl) return;
+
+            const d = new Date(alertObj.timestamp);
+            const hora = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            msgEl.textContent = alertObj.message || 'Avís de sortida de casa';
+            timeEl.textContent = `Enviat a les ${hora}`;
+            banner.classList.add('visible');
+        }
+
+        window.applyRemoteAlert = function(alertObj) {
+            if (!alertObj || !alertObj.timestamp) return;
+            const lastDismissed = parseInt(sessionStorage.getItem('casagroga_dismissed_alert') || '0', 10);
+            if (alertObj.timestamp > lastDismissed) {
+                showExitAlertBanner(alertObj);
+            }
+        };
+
+        function dismissExitAlert() {
+            const banner = document.getElementById('exit-banner');
+            if (banner) banner.classList.remove('visible');
+            sessionStorage.setItem('casagroga_dismissed_alert', String(Date.now()));
+        }
+
         function triggerExitAlert() {
-            alert('Avís registrat: sortida de casa.');
+            const payload = {
+                message: 'Avís de sortida activat',
+                timestamp: Date.now()
+            };
+            try {
+                localStorage.setItem(ALERT_LOCAL_KEY, JSON.stringify(payload));
+            } catch (e) {}
+            showExitAlertBanner(payload);
+            if (typeof window.firebaseAlertFn === 'function') {
+                window.firebaseAlertFn(payload);
+            }
         }
 
         function updateClock() {
@@ -1107,57 +1155,23 @@
             if (el) el.textContent = `${hh}:${mm}`;
         }
 
-        function buildCalendarUrl(mode) {
-            const params = new URLSearchParams({
-                src: CALENDAR_SRC,
-                ctz: CALENDAR_TZ,
-                mode: mode,
-                hl: 'ca',
-                showTitle: '0',
-                showNav: '1',
-                showDate: '1',
-                showPrint: '0',
-                showTabs: '0',
-                showCalendars: '0',
-                showTz: '0',
-                _refresh: String(Date.now())
-            });
-            return `https://calendar.google.com/calendar/embed?${params.toString()}`;
-        }
-
-        function updateModeBadge(mode) {
-            const label = document.getElementById('calendar-mode-label');
-            if (label) {
-                label.textContent = `Vista: ${MODE_LABELS[mode] || mode}`;
+        function quickAddProduct(name, icon, category) {
+            const idx = window.shoppingItems.findIndex(
+                i => i.name.toLowerCase() === name.toLowerCase()
+            );
+            if (idx >= 0) {
+                window.shoppingItems[idx].count = (window.shoppingItems[idx].count || 1) + 1;
+                window.shoppingItems[idx].done = false;
+            } else {
+                window.shoppingItems.unshift({
+                    name,
+                    icon: icon || guessIcon(name),
+                    category: category || guessCategory(name),
+                    count: 1,
+                    done: false
+                });
             }
-            document.querySelectorAll('.mode-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.mode === mode);
-            });
-        }
-
-        function loadCalendarFrame(mode = currentCalendarMode) {
-            currentCalendarMode = mode;
-            updateModeBadge(mode);
-            const wrap = document.getElementById('calendar-frame-wrap');
-            if (!wrap) return;
-            wrap.innerHTML = '';
-
-            const iframe = document.createElement('iframe');
-            iframe.id = 'family-calendar-iframe';
-            iframe.title = 'Calendari de la família';
-            iframe.setAttribute('frameborder', '0');
-            iframe.setAttribute('scrolling', 'no');
-            iframe.src = buildCalendarUrl(mode);
-            wrap.appendChild(iframe);
-            calendarLoadedOnce = true;
-        }
-
-        function reloadCalendarFrame() {
-            loadCalendarFrame(currentCalendarMode);
-        }
-
-        function setCalendarMode(mode) {
-            loadCalendarFrame(mode);
+            persistItems();
         }
 
         function renderEverydayGrid() {
@@ -1172,15 +1186,15 @@
                 const box = document.createElement('button');
                 box.type = 'button';
                 box.className = `product-box${existing ? ' selected' : ''}`;
-                box.onclick = () => openQuantityModal(prod.name, prod.icon, existing ? existing.quantity : prod.defaultQty);
+                box.onclick = () => quickAddProduct(prod.name, prod.icon, prod.category);
 
                 const badgeHtml = existing
-                    ? `<span class="product-qty-badge">${escapeHtml(existing.quantity)}</span>`
+                    ? `<span class="product-qty-badge">+${existing.count}</span>`
                     : '';
 
                 box.innerHTML = `
                     <span class="product-icon">${prod.icon}</span>
-                    <span class="product-name">${prod.name}</span>
+                    <span class="product-name">${escapeHtml(prod.name)}</span>
                     ${badgeHtml}
                 `;
                 grid.appendChild(box);
@@ -1193,13 +1207,12 @@
             if (!listEl || !summaryEl) return;
 
             const activeCount = window.shoppingItems.filter(i => !i.done).length;
-
             summaryEl.textContent = activeCount === 1
                 ? '1 producte a demanar'
                 : `${activeCount} productes a demanar`;
 
             if (window.shoppingItems.length === 0) {
-                listEl.innerHTML = '<div class="empty-state">Prem un requadre o afegeix un producte esporàdic.</div>';
+                listEl.innerHTML = '<div class="empty-state">Prem un producte per afegir-lo o sumar-ne.</div>';
                 return;
             }
 
@@ -1209,54 +1222,71 @@
                 row.className = `cart-row${item.done ? ' done' : ''}`;
                 row.innerHTML = `
                     <div class="cart-item-info" onclick="toggleDone(${index})">
-                        <span class="cart-item-title">${item.icon ? item.icon + ' ' : ''}${escapeHtml(item.name)}</span>
-                        <span class="cart-item-qty">Quantitat: ${escapeHtml(item.quantity)}</span>
+                        <span class="cart-item-title">${escapeHtml(item.icon)} ${escapeHtml(item.name)}</span>
+                        <span class="cart-item-qty">${escapeHtml(item.category)} · Quantitat: ${item.count}</span>
                     </div>
                     <div class="cart-actions">
-                        <button type="button" class="btn-mini" onclick="editCartItem(${index})">Quantitat</button>
-                        <button type="button" class="btn-mini remove" onclick="removeCartItem(${index})">Treure</button>
+                        <button type="button" class="btn-mini" onclick="stepItemCount(${index}, 1)">+1</button>
+                        <button type="button" class="btn-mini remove" onclick="stepItemCount(${index}, -1)">-1</button>
                     </div>
                 `;
                 listEl.appendChild(row);
             });
         }
 
-        function renderSupermarketList() {
-            const listEl = document.getElementById('super-list');
+        function renderSupermarketGroups() {
+            const container = document.getElementById('super-groups');
             const progressEl = document.getElementById('super-progress');
-            if (!listEl || !progressEl) return;
+            if (!container || !progressEl) return;
 
             const total = window.shoppingItems.length;
             const checkedCount = window.shoppingItems.filter(i => i.done).length;
             progressEl.textContent = `${checkedCount} / ${total} agafats`;
 
             if (total === 0) {
-                listEl.innerHTML = '<div class="empty-state">No hi ha cap producte a la llista de la compra.</div>';
+                container.innerHTML = '<div class="empty-state">No hi ha cap producte a la llista de la compra.</div>';
                 return;
             }
 
-            const orderedIndices = [
-                ...window.shoppingItems.map((item, idx) => ({ item, idx })).filter(x => !x.item.done),
-                ...window.shoppingItems.map((item, idx) => ({ item, idx })).filter(x => x.item.done)
-            ];
+            container.innerHTML = '';
+            CATEGORY_ORDER.forEach(catName => {
+                const matching = window.shoppingItems
+                    .map((item, idx) => ({ item, idx }))
+                    .filter(x => (x.item.category || guessCategory(x.item.name)) === catName);
 
-            listEl.innerHTML = '';
-            orderedIndices.forEach(({ item, idx }) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `super-item${item.done ? ' checked' : ''}`;
-                btn.onclick = () => toggleDone(idx);
-                btn.innerHTML = `
-                    <div class="super-item-main">
-                        <span class="super-check-box">${item.done ? '✓' : ''}</span>
-                        <div class="super-item-texts">
-                            <span class="super-item-name">${item.icon ? item.icon + ' ' : ''}${escapeHtml(item.name)}</span>
-                            <span class="super-item-sub">${item.done ? 'Agafat — prem per desmarcar' : 'Pendent — prem en agafar-lo'}</span>
+                if (matching.length === 0) return;
+
+                matching.sort((a, b) => Number(a.item.done) - Number(b.item.done));
+
+                const section = document.createElement('div');
+                const heading = document.createElement('div');
+                heading.className = 'super-group-title';
+                heading.textContent = catName;
+                section.appendChild(heading);
+
+                const list = document.createElement('div');
+                list.className = 'super-list';
+
+                matching.forEach(({ item, idx }) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `super-item${item.done ? ' checked' : ''}`;
+                    btn.onclick = () => toggleDone(idx);
+                    btn.innerHTML = `
+                        <div class="super-item-main">
+                            <span class="super-check-box">${item.done ? '✓' : ''}</span>
+                            <div class="super-item-texts">
+                                <span class="super-item-name">${escapeHtml(item.icon)} ${escapeHtml(item.name)}</span>
+                                <span class="super-item-sub">${item.done ? 'Agafat — prem per desmarcar' : 'Pendent'}</span>
+                            </div>
                         </div>
-                    </div>
-                    <span class="super-qty-pill">${escapeHtml(item.quantity)}</span>
-                `;
-                listEl.appendChild(btn);
+                        <span class="super-qty-pill">x${item.count}</span>
+                    `;
+                    list.appendChild(btn);
+                });
+
+                section.appendChild(list);
+                container.appendChild(section);
             });
         }
 
@@ -1265,85 +1295,13 @@
             persistItems();
         }
 
-        function openQuantityModal(name, icon, initialQty) {
-            pendingItem = { name, icon };
-            document.getElementById('modal-product-name').textContent = name;
-            document.getElementById('modal-icon').textContent = icon || '🛍️';
-            const input = document.getElementById('modal-qty-input');
-            input.value = initialQty || '1';
-            document.getElementById('qty-modal').classList.add('open');
-            setTimeout(() => {
-                input.focus();
-                input.select();
-            }, 40);
-        }
-
-        function closeQuantityModal() {
-            pendingItem = null;
-            document.getElementById('qty-modal').classList.remove('open');
-        }
-
-        function closeModalOnBackdrop(event) {
-            if (event.target.id === 'qty-modal') {
-                closeQuantityModal();
-            }
-        }
-
-        function stepQuantity(delta) {
-            const input = document.getElementById('modal-qty-input');
-            const parsed = parseFloat(input.value.replace(',', '.'));
-            if (!isNaN(parsed)) {
-                const next = Math.max(1, parsed + delta);
-                input.value = String(next);
-            } else {
-                input.value = '1';
-            }
-        }
-
-        function acceptQuantity() {
-            if (!pendingItem) return;
-            const rawQty = document.getElementById('modal-qty-input').value.trim();
-            const quantity = rawQty || '1';
-
-            const existingIndex = window.shoppingItems.findIndex(
-                i => i.name.toLowerCase() === pendingItem.name.toLowerCase()
-            );
-
-            if (existingIndex >= 0) {
-                window.shoppingItems[existingIndex].quantity = quantity;
-                window.shoppingItems[existingIndex].done = false;
-                if (pendingItem.icon) {
-                    window.shoppingItems[existingIndex].icon = pendingItem.icon;
-                }
-            } else {
-                window.shoppingItems.unshift({
-                    name: pendingItem.name,
-                    icon: pendingItem.icon || '🛍️',
-                    quantity,
-                    done: false
-                });
-            }
-
-            persistItems();
-            closeQuantityModal();
-        }
-
-        function handleModalKey(event) {
-            if (event.key === 'Enter') {
-                event.preventDefault();
-                acceptQuantity();
-            } else if (event.key === 'Escape') {
-                closeQuantityModal();
-            }
-        }
-
         function handleSporadicSubmit(event) {
             event.preventDefault();
             const input = document.getElementById('sporadic-input');
             const name = input.value.trim();
             if (!name) return;
             input.value = '';
-            openQuantityModal(name, '🛍️', '1');
+            quickAddProduct(name, guessIcon(name), guessCategory(name));
         }
 
         function toggleDone(index) {
@@ -1352,15 +1310,124 @@
             persistItems();
         }
 
-        function editCartItem(index) {
+        function stepItemCount(index, delta) {
             const item = window.shoppingItems[index];
             if (!item) return;
-            openQuantityModal(item.name, item.icon || '🛍️', item.quantity);
+            const next = (item.count || 1) + delta;
+            if (next <= 0) {
+                window.shoppingItems.splice(index, 1);
+            } else {
+                item.count = next;
+                item.done = false;
+            }
+            persistItems();
         }
 
-        function removeCartItem(index) {
-            window.shoppingItems.splice(index, 1);
-            persistItems();
+        function setCalendarMode(mode) {
+            currentCalendarMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+            renderNativeCalendar();
+        }
+
+        function shiftCalendar(delta) {
+            calendarOffset += delta;
+            renderNativeCalendar();
+        }
+
+        function resetCalendarToday() {
+            calendarOffset = 0;
+            renderNativeCalendar();
+        }
+
+        function renderNativeCalendar() {
+            const body = document.getElementById('cal-body');
+            const titleEl = document.getElementById('cal-period-title');
+            if (!body || !titleEl) return;
+
+            const base = new Date();
+            const weekdayNames = ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'];
+
+            if (currentCalendarMode === 'DAY') {
+                const target = new Date(base.getFullYear(), base.getMonth(), base.getDate() + calendarOffset);
+                titleEl.textContent = target.toLocaleDateString('ca-ES', {
+                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+                });
+                const eventsForDay = sampleFamilyEvents.filter(ev => ev.dayOffset === calendarOffset);
+                if (eventsForDay.length === 0) {
+                    body.innerHTML = '<div class="empty-state">Cap esdeveniment programat per a aquest dia.</div>';
+                } else {
+                    body.innerHTML = `<div class="cal-list-view">${eventsForDay.map(ev => `
+                        <div class="cal-event-row">
+                            <div>
+                                <div class="cal-event-title">${escapeHtml(ev.title)}</div>
+                                <div class="cal-event-meta">${escapeHtml(ev.time)} · ${escapeHtml(ev.tag)}</div>
+                            </div>
+                        </div>
+                    `).join('')}</div>`;
+                }
+                return;
+            }
+
+            if (currentCalendarMode === 'WEEK') {
+                const startWeek = new Date(base.getFullYear(), base.getMonth(), base.getDate() + calendarOffset * 7);
+                const endWeek = new Date(startWeek.getFullYear(), startWeek.getMonth(), startWeek.getDate() + 6);
+                titleEl.textContent = `${startWeek.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })} – ${endWeek.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+
+                let html = '<div class="cal-list-view">';
+                for (let i = 0; i < 7; i++) {
+                    const d = new Date(startWeek.getFullYear(), startWeek.getMonth(), startWeek.getDate() + i);
+                    const offsetFromToday = Math.round((d - new Date(base.getFullYear(), base.getMonth(), base.getDate())) / 86400000);
+                    const evs = sampleFamilyEvents.filter(ev => ev.dayOffset === offsetFromToday);
+                    html += `
+                        <div class="cal-event-row">
+                            <div>
+                                <div class="cal-event-title">${d.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'short' })}</div>
+                                <div class="cal-event-meta">${evs.length ? evs.map(e => `${e.time} · ${e.title}`).join(' | ') : 'Sense esdeveniments'}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                html += '</div>';
+                body.innerHTML = html;
+                return;
+            }
+
+            // Vista mensual gràfica
+            const viewMonth = new Date(base.getFullYear(), base.getMonth() + calendarOffset, 1);
+            titleEl.textContent = viewMonth.toLocaleDateString('ca-ES', { month: 'long', year: 'numeric' });
+            const year = viewMonth.getFullYear();
+            const month = viewMonth.getMonth();
+            const firstWeekday = (viewMonth.getDay() + 6) % 7;
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            let gridHtml = '<div class="cal-grid-month">';
+            weekdayNames.forEach(w => {
+                gridHtml += `<div class="cal-weekday">${w}</div>`;
+            });
+
+            for (let empty = 0; empty < firstWeekday; empty++) {
+                gridHtml += '<div class="cal-day-cell" style="opacity:0.35;"></div>';
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const cellDate = new Date(year, month, day);
+                const todayMid = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+                const offsetFromToday = Math.round((cellDate - todayMid) / 86400000);
+                const isToday = offsetFromToday === 0;
+                const dayEvents = sampleFamilyEvents.filter(ev => ev.dayOffset === offsetFromToday);
+
+                gridHtml += `
+                    <div class="cal-day-cell${isToday ? ' today' : ''}">
+                        <span class="cal-day-num">${day}</span>
+                        ${dayEvents.map(ev => `<span class="cal-event-pill">${escapeHtml(ev.time)} ${escapeHtml(ev.title)}</span>`).join('')}
+                    </div>
+                `;
+            }
+
+            gridHtml += '</div>';
+            body.innerHTML = gridHtml;
         }
 
         function escapeHtml(text) {
@@ -1372,6 +1439,7 @@
         }
 
         renderAllLists();
+        renderNativeCalendar();
         updateClock();
         setInterval(updateClock, 1000);
     </script>
@@ -1394,9 +1462,14 @@
             const app = initializeApp(firebaseConfig);
             const db = getDatabase(app);
             const shoppingRef = ref(db, 'shoppingList');
+            const alertRef = ref(db, 'exitAlert');
 
             window.firebaseSaveFn = function(items) {
                 set(shoppingRef, items).catch(err => console.error('Error guardant a Firebase:', err));
+            };
+
+            window.firebaseAlertFn = function(alertPayload) {
+                set(alertRef, alertPayload).catch(err => console.error('Error enviant avís a Firebase:', err));
             };
 
             onValue(shoppingRef, (snapshot) => {
@@ -1406,8 +1479,16 @@
             }, (err) => {
                 console.error('Error llegint Firebase:', err);
             });
+
+            onValue(alertRef, (snapshot) => {
+                if (typeof window.applyRemoteAlert === 'function') {
+                    window.applyRemoteAlert(snapshot.val());
+                }
+            }, (err) => {
+                console.error('Error llegint avís Firebase:', err);
+            });
         } catch (err) {
-            console.warn('Mode local actiu (Firebase no disponible):', err);
+            console.warn('Mode local actiu:', err);
         }
     </script>
 </body>
