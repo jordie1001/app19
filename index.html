@@ -176,7 +176,7 @@
         }
 
         .exit-banner-text {
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             font-weight: 800;
         }
 
@@ -234,7 +234,6 @@
             color: var(--text-muted);
         }
 
-        /* Calendari gràfic natiu */
         .calendar-toolbar {
             display: flex;
             justify-content: space-between;
@@ -394,7 +393,6 @@
             color: var(--text-muted);
         }
 
-        /* COMPRAR */
         .shopping-layout {
             display: grid;
             grid-template-columns: 1.55fr 1fr;
@@ -590,7 +588,6 @@
             color: var(--rust);
         }
 
-        /* LLISTA COMPRA ordenada per tipus de producte */
         .super-toolbar {
             display: flex;
             justify-content: space-between;
@@ -868,13 +865,12 @@
     <main class="content">
         <div class="exit-banner" id="exit-banner" role="alert">
             <div>
-                <div class="exit-banner-text" id="exit-banner-msg">Avís de sortida rebut</div>
+                <div class="exit-banner-text" id="exit-banner-msg">Han sortit</div>
                 <div class="exit-banner-sub" id="exit-banner-time"></div>
             </div>
             <button type="button" class="btn-dismiss-alert" onclick="dismissExitAlert()">Tancar</button>
         </div>
 
-        <!-- INICI -->
         <section id="view-home" class="view-section">
             <div class="page-header">
                 <h1>CASAGROGA</h1>
@@ -885,7 +881,6 @@
             </div>
         </section>
 
-        <!-- COMPRAR (afegir àgil d'un toc, sense finestra emergent) -->
         <section id="view-shopping" class="view-section active">
             <div class="page-header">
                 <h1>COMPRAR</h1>
@@ -919,7 +914,6 @@
             </div>
         </section>
 
-        <!-- LLISTA COMPRA (supermercat, ordenada per tipus de producte) -->
         <section id="view-supermarket" class="view-section">
             <div class="page-header">
                 <h1>LLISTA COMPRA</h1>
@@ -938,7 +932,6 @@
             <div class="super-groups" id="super-groups"></div>
         </section>
 
-        <!-- CALENDARI GRÀFIC NATIU (només visualització) -->
         <section id="view-calendar" class="view-section">
             <div class="page-header">
                 <h1>CALENDARI</h1>
@@ -1004,7 +997,6 @@
             { id: 'neteja', name: 'Neteja', icon: '🧼', category: 'Neteja i llar' }
         ];
 
-        // Esdeveniments d'exemple per a la vista gràfica del calendari (només visualització)
         const sampleFamilyEvents = [
             { dayOffset: 0, time: '18:00', title: 'Sopar familiar a casa', tag: 'Família' },
             { dayOffset: 1, time: '17:30', title: 'Entrenament i extraescolars', tag: 'Agenda' },
@@ -1114,8 +1106,8 @@
 
             const d = new Date(alertObj.timestamp);
             const hora = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-            msgEl.textContent = alertObj.message || 'Avís de sortida de casa';
-            timeEl.textContent = `Enviat a les ${hora}`;
+            msgEl.textContent = 'Han sortit';
+            timeEl.textContent = `Avís silenciós · ${hora}`;
             banner.classList.add('visible');
         }
 
@@ -1134,9 +1126,10 @@
         }
 
         function triggerExitAlert() {
+            const nowTs = Date.now();
             const payload = {
-                message: 'Avís de sortida activat',
-                timestamp: Date.now()
+                message: 'Han sortit',
+                timestamp: nowTs
             };
             try {
                 localStorage.setItem(ALERT_LOCAL_KEY, JSON.stringify(payload));
@@ -1394,7 +1387,6 @@
                 return;
             }
 
-            // Vista mensual gràfica
             const viewMonth = new Date(base.getFullYear(), base.getMonth() + calendarOffset, 1);
             titleEl.textContent = viewMonth.toLocaleDateString('ca-ES', { month: 'long', year: 'numeric' });
             const year = viewMonth.getFullYear();
@@ -1445,6 +1437,35 @@
     </script>
 
     <script type="module">
+        const VAPID_PUBLIC_KEY = "LA_TEVA_CLAU_PUBLICA_VAPID";
+
+        function urlBase64ToUint8Array(base64String) {
+            const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+            const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+            const rawData = atob(base64);
+            return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
+        }
+
+        async function registerPushSubscription(dbInstance, refFn, setFn) {
+            if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+            if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY === "LA_TEVA_CLAU_PUBLICA_VAPID") return;
+
+            const registration = await navigator.serviceWorker.register("./sw.js");
+            let permission = Notification.permission;
+            if (permission === "default") {
+                permission = await Notification.requestPermission();
+            }
+            if (permission !== "granted") return;
+
+            const subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+            });
+
+            const subKey = btoa(subscription.endpoint).replace(/[^a-zA-Z0-9]/g, "").slice(-32);
+            await setFn(refFn(dbInstance, `pushSubscriptions/${subKey}`), subscription.toJSON());
+        }
+
         try {
             const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js");
             const { getDatabase, ref, onValue, set } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js");
@@ -1487,6 +1508,8 @@
             }, (err) => {
                 console.error('Error llegint avís Firebase:', err);
             });
+
+            registerPushSubscription(db, ref, set).catch(err => console.warn('Push no activat:', err));
         } catch (err) {
             console.warn('Mode local actiu:', err);
         }
