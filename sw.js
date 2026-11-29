@@ -1,5 +1,6 @@
 self.addEventListener("push", (event) => {
   let payload = { title: "CASAGROGA", body: "Han sortit" };
+
   if (event.data) {
     try {
       const parsed = event.data.json();
