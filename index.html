@@ -1437,7 +1437,7 @@
     </script>
 
     <script type="module">
-        const VAPID_PUBLIC_KEY = "LA_TEVA_CLAU_PUBLICA_VAPID";
+        const VAPID_PUBLIC_KEY = "BOXrU1vTbyIQoT9TnLY0ODYHg6LNocsR29FYTFoxHA-eyEkSGKQWhh4JTpRheezm5ReKzYBQgkE8guXr6AIfeCY";
 
         function urlBase64ToUint8Array(base64String) {
             const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
@@ -1448,7 +1448,7 @@
 
         async function registerPushSubscription(dbInstance, refFn, setFn) {
             if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
-            if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY === "LA_TEVA_CLAU_PUBLICA_VAPID") return;
+            if (!VAPID_PUBLIC_KEY) return;
 
             const registration = await navigator.serviceWorker.register("./sw.js");
             let permission = Notification.permission;
