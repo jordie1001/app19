@@ -24,6 +24,18 @@
             --rust: #b55239;
             --border-color: #e4dfd5;
             --shadow: 0 10px 28px rgba(34, 32, 29, 0.05);
+
+            /* Colors per persona (gamma càlida i orgànica CASAGROGA) */
+            --person-papa-bg: #f7e4de;
+            --person-papa-border: #c97b63;
+            --person-mama-bg: #f7ebd0;
+            --person-mama-border: #d49a2a;
+            --person-teia-bg: #e3eee5;
+            --person-teia-border: #4d6b53;
+            --person-guiu-bg: #e4e9ee;
+            --person-guiu-border: #5b7083;
+            --person-casa-bg: #efe9dc;
+            --person-casa-border: #8c7a5b;
         }
 
         * {
@@ -722,11 +734,47 @@
         }
 
         /* Apartat REIS */
-        .reis-form-grid {
+        .reis-form-top {
             display: grid;
-            grid-template-columns: 140px 1.2fr 1.1fr 1.1fr auto;
+            grid-template-columns: 140px 1.3fr 1.2fr;
             gap: 10px;
             align-items: center;
+        }
+
+        .reis-links-box {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .reis-links-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .reis-links-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .reis-link-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .reis-form-footer {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .reis-quick-givers {
@@ -734,7 +782,6 @@
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
-            margin-top: 10px;
         }
 
         .reis-quick-label {
@@ -765,12 +812,13 @@
             background-color: #ffffff;
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 12px 14px;
+            padding: 11px 14px;
             font-size: 0.88rem;
             font-weight: 600;
             color: var(--text-main);
             outline: none;
             min-width: 0;
+            flex: 1;
         }
 
         .reis-select:focus,
@@ -795,19 +843,26 @@
         .reis-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
+            border-left-width: 5px;
             border-radius: 15px;
             padding: 14px 16px;
             box-shadow: var(--shadow);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             gap: 12px;
             flex-wrap: wrap;
         }
 
+        .reis-card.person-papa { border-left-color: var(--person-papa-border); }
+        .reis-card.person-mama { border-left-color: var(--person-mama-border); }
+        .reis-card.person-teia { border-left-color: var(--person-teia-border); }
+        .reis-card.person-guiu { border-left-color: var(--person-guiu-border); }
+        .reis-card.person-casa { border-left-color: var(--person-casa-border); }
+
         .reis-card.bought {
             background-color: var(--tile-bg);
-            opacity: 0.75;
+            opacity: 0.78;
         }
 
         .reis-card-left {
@@ -815,7 +870,7 @@
             align-items: flex-start;
             gap: 12px;
             flex: 1;
-            min-width: 220px;
+            min-width: 240px;
         }
 
         .reis-check-btn {
@@ -845,16 +900,71 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .reis-person-tag {
-            background-color: var(--groga-soft);
-            color: var(--text-main);
             font-size: 0.72rem;
             font-weight: 800;
-            padding: 3px 9px;
+            padding: 3px 10px;
             border-radius: 999px;
+            color: var(--text-main);
+            border: 1px solid transparent;
+        }
+
+        .reis-person-tag.person-papa {
+            background-color: var(--person-papa-bg);
+            border-color: var(--person-papa-border);
+        }
+
+        .reis-person-tag.person-mama {
+            background-color: var(--person-mama-bg);
+            border-color: var(--person-mama-border);
+        }
+
+        .reis-person-tag.person-teia {
+            background-color: var(--person-teia-bg);
+            border-color: var(--person-teia-border);
+        }
+
+        .reis-person-tag.person-guiu {
+            background-color: var(--person-guiu-bg);
+            border-color: var(--person-guiu-border);
+        }
+
+        .reis-person-tag.person-casa {
+            background-color: var(--person-casa-bg);
+            border-color: var(--person-casa-border);
+        }
+
+        .mode-btn[data-reis-filter="Papa"].active {
+            background-color: var(--person-papa-bg);
+            color: var(--text-main);
+            box-shadow: inset 0 0 0 1px var(--person-papa-border);
+        }
+
+        .mode-btn[data-reis-filter="Mama"].active {
+            background-color: var(--person-mama-bg);
+            color: var(--text-main);
+            box-shadow: inset 0 0 0 1px var(--person-mama-border);
+        }
+
+        .mode-btn[data-reis-filter="Teia"].active {
+            background-color: var(--person-teia-bg);
+            color: var(--text-main);
+            box-shadow: inset 0 0 0 1px var(--person-teia-border);
+        }
+
+        .mode-btn[data-reis-filter="Guiu"].active {
+            background-color: var(--person-guiu-bg);
+            color: var(--text-main);
+            box-shadow: inset 0 0 0 1px var(--person-guiu-border);
+        }
+
+        .mode-btn[data-reis-filter="Casa"].active {
+            background-color: var(--person-casa-bg);
+            color: var(--text-main);
+            box-shadow: inset 0 0 0 1px var(--person-casa-border);
         }
 
         .reis-giver-tag {
@@ -896,12 +1006,25 @@
             color: var(--text-muted);
         }
 
+        .reis-links-list {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .reis-link-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .reis-link-text {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 600;
             color: var(--text-muted);
             word-break: break-all;
-            margin-top: 3px;
         }
 
         .reis-card-actions {
@@ -909,6 +1032,22 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
+        }
+
+        .reis-edit-box {
+            width: 100%;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .reis-edit-row {
+            display: grid;
+            grid-template-columns: 140px 1.2fr 1.1fr;
+            gap: 8px;
         }
 
         .empty-state {
@@ -928,17 +1067,15 @@
             font-weight: 600;
         }
 
-        @media (max-width: 1120px) {
-            .reis-form-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
         @media (max-width: 1024px) {
             .everyday-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
             .shopping-layout {
+                grid-template-columns: 1fr;
+            }
+            .reis-form-top,
+            .reis-edit-row {
                 grid-template-columns: 1fr;
             }
         }
@@ -1021,9 +1158,7 @@
                 gap: 10px;
             }
 
-            .sporadic-form,
-            .reis-form-grid {
-                grid-template-columns: 1fr;
+            .sporadic-form {
                 flex-direction: column;
             }
 
@@ -1141,45 +1276,59 @@
             </div>
 
             <div class="panel">
-                <div class="panel-title">Afegir regal o link</div>
-                <form class="reis-form-grid" onsubmit="handleReisSubmit(event)">
-                    <select id="reis-person-select" class="reis-select" aria-label="Destinatari">
-                        <option value="Papa">Papa</option>
-                        <option value="Mama">Mama</option>
-                        <option value="Teia">Teia</option>
-                        <option value="Guiu">Guiu</option>
-                        <option value="Casa">Casa</option>
-                    </select>
-                    <input
-                        type="text"
-                        id="reis-title-input"
-                        class="reis-input"
-                        placeholder="Nom del regal o idea..."
-                        autocomplete="off"
-                    >
-                    <input
-                        type="text"
-                        id="reis-giver-input"
-                        class="reis-input"
-                        placeholder="Qui el regala (nom o grup)..."
-                        autocomplete="off"
-                    >
-                    <input
-                        type="text"
-                        id="reis-link-input"
-                        class="reis-input"
-                        placeholder="Link (opcional, ex: https://...)"
-                        autocomplete="off"
-                    >
-                    <button type="submit" class="btn-add-sporadic">Guardar</button>
-                </form>
+                <div class="panel-title">Afegir regal i links</div>
+                <form onsubmit="handleReisSubmit(event)">
+                    <div class="reis-form-top">
+                        <select id="reis-person-select" class="reis-select" aria-label="Destinatari">
+                            <option value="Papa">Papa</option>
+                            <option value="Mama">Mama</option>
+                            <option value="Teia">Teia</option>
+                            <option value="Guiu">Guiu</option>
+                            <option value="Casa">Casa</option>
+                        </select>
+                        <input
+                            type="text"
+                            id="reis-title-input"
+                            class="reis-input"
+                            placeholder="Nom del regal o idea..."
+                            autocomplete="off"
+                        >
+                        <input
+                            type="text"
+                            id="reis-giver-input"
+                            class="reis-input"
+                            placeholder="Qui el regala (nom o grup)..."
+                            autocomplete="off"
+                        >
+                    </div>
 
-                <div class="reis-quick-givers">
-                    <span class="reis-quick-label">Qui el regala ràpid:</span>
-                    <button type="button" class="reis-chip-btn" onclick="setGiverPreset('A casa')">A casa</button>
-                    <button type="button" class="reis-chip-btn" onclick="setGiverPreset('Avis materns')">Avis materns</button>
-                    <button type="button" class="reis-chip-btn" onclick="setGiverPreset('Avis paterns')">Avis paterns</button>
-                </div>
+                    <div class="reis-links-box">
+                        <div class="reis-links-header">
+                            <span class="reis-quick-label">Links (pots posar-ne més d'un):</span>
+                            <button type="button" class="btn-secondary-design" onclick="addReisLinkField('')">+ Afegir altre link</button>
+                        </div>
+                        <div class="reis-links-inputs" id="reis-links-inputs">
+                            <div class="reis-link-row">
+                                <input
+                                    type="text"
+                                    class="reis-input reis-link-field"
+                                    placeholder="https://... (o diversos separats per coma)"
+                                    autocomplete="off"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reis-form-footer">
+                        <div class="reis-quick-givers">
+                            <span class="reis-quick-label">Dreceres qui el regala:</span>
+                            <button type="button" class="reis-chip-btn" onclick="setGiverPreset('A casa')">A casa</button>
+                            <button type="button" class="reis-chip-btn" onclick="setGiverPreset('Avis materns')">Avis materns</button>
+                            <button type="button" class="reis-chip-btn" onclick="setGiverPreset('Avis paterns')">Avis paterns</button>
+                        </div>
+                        <button type="submit" class="btn-add-sporadic">Guardar regal</button>
+                    </div>
+                </form>
             </div>
 
             <div class="reis-filter-bar">
@@ -1313,7 +1462,7 @@
                 });
         }
 
-        function sanitizeUrl(rawUrl) {
+        function sanitizeSingleUrl(rawUrl) {
             const trimmed = String(rawUrl || '').trim();
             if (!trimmed) return '';
             const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
@@ -1326,6 +1475,20 @@
             return '';
         }
 
+        function parseUrlsFromListOrText(rawListOrText) {
+            const chunks = Array.isArray(rawListOrText)
+                ? rawListOrText
+                : String(rawListOrText || '').split(/[\n,]+/);
+            const clean = [];
+            chunks.forEach(chunk => {
+                const u = sanitizeSingleUrl(chunk);
+                if (u && !clean.includes(u)) {
+                    clean.push(u);
+                }
+            });
+            return clean;
+        }
+
         function normalizeReisItems(raw) {
             if (!raw) return [];
             const arr = Array.isArray(raw) ? raw : Object.values(raw);
@@ -1335,16 +1498,29 @@
                     const person = REIS_PEOPLE.includes(item.person) ? item.person : 'Casa';
                     const title = String(item.title || '').trim();
                     const giver = String(item.giver || '').trim();
-                    const url = sanitizeUrl(item.url || '');
+                    const urls = Array.isArray(item.urls) && item.urls.length > 0
+                        ? parseUrlsFromListOrText(item.urls)
+                        : parseUrlsFromListOrText(item.url || '');
                     return {
                         id: String(item.id || `reis_${idx}_${Date.now()}`),
                         person,
-                        title: title || url || 'Regal sense títol',
+                        title: title || urls[0] || 'Regal sense títol',
                         giver,
-                        url,
+                        urls,
                         bought: Boolean(item.bought)
                     };
                 });
+        }
+
+        function personCssClass(person) {
+            const map = {
+                Papa: 'person-papa',
+                Mama: 'person-mama',
+                Teia: 'person-teia',
+                Guiu: 'person-guiu',
+                Casa: 'person-casa'
+            };
+            return map[person] || 'person-casa';
         }
 
         function loadLocalItems() {
@@ -1387,6 +1563,7 @@
         let calendarOffset = 0;
         let currentReisFilter = 'Tots';
         let currentReisStatusFilter = 'all';
+        let editingReisId = null;
 
         window.applyRemoteItems = function(raw) {
             window.shoppingItems = normalizeItems(raw);
@@ -1659,6 +1836,53 @@
             persistItems();
         }
 
+        /* Funcions de REIS */
+        function addReisLinkField(initialValue) {
+            const container = document.getElementById('reis-links-inputs');
+            if (!container) return;
+            const row = document.createElement('div');
+            row.className = 'reis-link-row';
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'reis-input reis-link-field';
+            input.placeholder = 'https://...';
+            input.autocomplete = 'off';
+            if (initialValue) input.value = initialValue;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'btn-mini remove';
+            removeBtn.textContent = 'Treure';
+            removeBtn.onclick = () => {
+                if (container.querySelectorAll('.reis-link-row').length > 1) {
+                    row.remove();
+                } else {
+                    input.value = '';
+                }
+            };
+
+            row.appendChild(input);
+            row.appendChild(removeBtn);
+            container.appendChild(row);
+            if (!initialValue) input.focus();
+        }
+
+        function resetReisLinkFields() {
+            const container = document.getElementById('reis-links-inputs');
+            if (!container) return;
+            container.innerHTML = `
+                <div class="reis-link-row">
+                    <input
+                        type="text"
+                        class="reis-input reis-link-field"
+                        placeholder="https://... (o diversos separats per coma)"
+                        autocomplete="off"
+                    >
+                </div>
+            `;
+        }
+
         function setGiverPreset(label) {
             const giverEl = document.getElementById('reis-giver-input');
             if (!giverEl) return;
@@ -1671,28 +1895,28 @@
             const personEl = document.getElementById('reis-person-select');
             const titleEl = document.getElementById('reis-title-input');
             const giverEl = document.getElementById('reis-giver-input');
-            const linkEl = document.getElementById('reis-link-input');
+            const linkFields = Array.from(document.querySelectorAll('#reis-links-inputs .reis-link-field'));
 
             const person = REIS_PEOPLE.includes(personEl.value) ? personEl.value : 'Casa';
             const rawTitle = titleEl.value.trim();
             const giver = giverEl.value.trim();
-            const safeUrl = sanitizeUrl(linkEl.value);
+            const urls = parseUrlsFromListOrText(linkFields.map(f => f.value));
 
-            if (!rawTitle && !safeUrl) return;
+            if (!rawTitle && urls.length === 0) return;
 
             const newGift = {
                 id: `reis_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
                 person,
-                title: rawTitle || safeUrl,
+                title: rawTitle || urls[0],
                 giver,
-                url: safeUrl,
+                urls,
                 bought: false
             };
 
             window.reisItems.unshift(newGift);
             titleEl.value = '';
             giverEl.value = '';
-            linkEl.value = '';
+            resetReisLinkFields();
             persistReis();
         }
 
@@ -1719,7 +1943,37 @@
             persistReis();
         }
 
+        function startEditReis(id) {
+            editingReisId = editingReisId === id ? null : id;
+            renderReisList();
+        }
+
+        function saveEditReis(id) {
+            const item = window.reisItems.find(x => x.id === id);
+            if (!item) return;
+
+            const personEl = document.getElementById(`edit-person-${id}`);
+            const titleEl = document.getElementById(`edit-title-${id}`);
+            const giverEl = document.getElementById(`edit-giver-${id}`);
+            const urlsEl = document.getElementById(`edit-urls-${id}`);
+
+            const nextPerson = personEl && REIS_PEOPLE.includes(personEl.value) ? personEl.value : item.person;
+            const nextTitle = titleEl ? titleEl.value.trim() : item.title;
+            const nextGiver = giverEl ? giverEl.value.trim() : item.giver;
+            const nextUrls = urlsEl ? parseUrlsFromListOrText(urlsEl.value) : item.urls;
+
+            if (!nextTitle && nextUrls.length === 0) return;
+
+            item.person = nextPerson;
+            item.title = nextTitle || nextUrls[0];
+            item.giver = nextGiver;
+            item.urls = nextUrls;
+            editingReisId = null;
+            persistReis();
+        }
+
         function deleteReisItem(id) {
+            if (editingReisId === id) editingReisId = null;
             window.reisItems = window.reisItems.filter(x => x.id !== id);
             persistReis();
         }
@@ -1749,19 +2003,59 @@
 
             listEl.innerHTML = '';
             filtered.forEach(item => {
+                const pClass = personCssClass(item.person);
                 const card = document.createElement('div');
-                card.className = `reis-card${item.bought ? ' bought' : ''}`;
+                card.className = `reis-card ${pClass}${item.bought ? ' bought' : ''}`;
 
                 const statusClass = item.bought ? 'bought' : 'pending';
                 const statusLabel = item.bought ? 'Comprat' : 'Pendent de comprar';
-                const giverHtml = item.giver
-                    ? `<span class="reis-giver-tag">Regala: ${escapeHtml(item.giver)}</span>`
+                const giverText = item.giver ? item.giver : 'Sense assignar';
+                const giverHtml = `<span class="reis-giver-tag">Regala: ${escapeHtml(giverText)}</span>`;
+
+                const urls = Array.isArray(item.urls) ? item.urls : [];
+                const linksHtml = urls.length > 0
+                    ? `<div class="reis-links-list">${urls.map((u, idx) => `
+                        <div class="reis-link-item">
+                            <a class="btn-secondary-design" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">Link ${idx + 1} ↗</a>
+                            <span class="reis-link-text">${escapeHtml(u)}</span>
+                        </div>
+                    `).join('')}</div>`
                     : '';
-                const linkButtonHtml = item.url
-                    ? `<a class="btn-secondary-design" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Obrir link ↗</a>`
-                    : '';
-                const linkSubHtml = item.url
-                    ? `<div class="reis-link-text">${escapeHtml(item.url)}</div>`
+
+                const isEditing = editingReisId === item.id;
+                const editBoxHtml = isEditing
+                    ? `<div class="reis-edit-box">
+                        <div class="reis-edit-row">
+                            <select id="edit-person-${escapeHtml(item.id)}" class="reis-select" aria-label="Editar destinatari">
+                                ${REIS_PEOPLE.map(p => `<option value="${p}"${p === item.person ? ' selected' : ''}>${p}</option>`).join('')}
+                            </select>
+                            <input
+                                type="text"
+                                id="edit-title-${escapeHtml(item.id)}"
+                                class="reis-input"
+                                value="${escapeHtml(item.title)}"
+                                placeholder="Nom del regal..."
+                            >
+                            <input
+                                type="text"
+                                id="edit-giver-${escapeHtml(item.id)}"
+                                class="reis-input"
+                                value="${escapeHtml(item.giver || '')}"
+                                placeholder="Qui el regala..."
+                            >
+                        </div>
+                        <input
+                            type="text"
+                            id="edit-urls-${escapeHtml(item.id)}"
+                            class="reis-input"
+                            value="${escapeHtml(urls.join(', '))}"
+                            placeholder="Links separats per coma..."
+                        >
+                        <div style="display:flex; gap:8px; justify-content:flex-end;">
+                            <button type="button" class="btn-secondary-design" onclick="startEditReis('${escapeHtml(item.id)}')">Cancel·lar</button>
+                            <button type="button" class="btn-add-sporadic" style="padding:8px 14px; min-height:0; font-size:0.8rem;" onclick="saveEditReis('${escapeHtml(item.id)}')">Desar canvis</button>
+                        </div>
+                    </div>`
                     : '';
 
                 card.innerHTML = `
@@ -1772,23 +2066,26 @@
                             title="Canviar estat comprat / pendent"
                             onclick="toggleReisBought('${escapeHtml(item.id)}')"
                         >${item.bought ? '✓' : ''}</button>
-                        <div>
+                        <div style="min-width:0; flex:1;">
                             <div class="reis-meta-row">
-                                <span class="reis-person-tag">Per a: ${escapeHtml(item.person)}</span>
+                                <span class="reis-person-tag ${pClass}">Per a: ${escapeHtml(item.person)}</span>
                                 ${giverHtml}
                                 <span class="reis-status-pill ${statusClass}">${statusLabel}</span>
                             </div>
                             <div class="reis-gift-title">${escapeHtml(item.title)}</div>
-                            ${linkSubHtml}
+                            ${linksHtml}
                         </div>
                     </div>
                     <div class="reis-card-actions">
                         <button type="button" class="btn-secondary-design" onclick="toggleReisBought('${escapeHtml(item.id)}')">
                             ${item.bought ? 'Marcar pendent' : 'Marcar comprat'}
                         </button>
-                        ${linkButtonHtml}
+                        <button type="button" class="btn-secondary-design" onclick="startEditReis('${escapeHtml(item.id)}')">
+                            ${isEditing ? 'Tancar edició' : 'Editar'}
+                        </button>
                         <button type="button" class="btn-mini remove" onclick="deleteReisItem('${escapeHtml(item.id)}')">Esborrar</button>
                     </div>
+                    ${editBoxHtml}
                 `;
                 listEl.appendChild(card);
             });
