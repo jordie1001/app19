@@ -141,19 +141,6 @@
             border-top: 1px solid var(--sidebar-border);
         }
 
-        .btn-exit-alert {
-            width: 100%;
-            background-color: var(--rust);
-            color: #fffaf5;
-            border: none;
-            padding: 12px 14px;
-            border-radius: 12px;
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: 0.6px;
-            cursor: pointer;
-        }
-
         .clock-mini {
             text-align: center;
             font-size: 0.9rem;
@@ -169,47 +156,6 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-        }
-
-        .exit-banner {
-            display: none;
-            background-color: var(--rust);
-            color: #fffaf5;
-            border-radius: 14px;
-            padding: 14px 18px;
-            margin-bottom: 18px;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            box-shadow: var(--shadow);
-        }
-
-        .exit-banner.visible {
-            display: flex;
-        }
-
-        .exit-banner-text {
-            font-size: 0.92rem;
-            font-weight: 800;
-        }
-
-        .exit-banner-sub {
-            font-size: 0.76rem;
-            font-weight: 600;
-            opacity: 0.92;
-            margin-top: 2px;
-        }
-
-        .btn-dismiss-alert {
-            background-color: rgba(255, 250, 245, 0.18);
-            color: #fffaf5;
-            border: 1px solid rgba(255, 250, 245, 0.45);
-            border-radius: 10px;
-            padding: 8px 12px;
-            font-size: 0.76rem;
-            font-weight: 800;
-            cursor: pointer;
-            flex-shrink: 0;
         }
 
         .view-section {
@@ -1134,15 +1080,8 @@
             .sidebar-footer {
                 flex-direction: row;
                 align-items: center;
-                justify-content: space-between;
-                padding-top: 8px;
-                gap: 10px;
-            }
-
-            .btn-exit-alert {
-                width: auto;
-                padding: 9px 14px;
-                font-size: 0.74rem;
+                justify-content: flex-end;
+                padding-top: 6px;
             }
 
             main.content {
@@ -1194,20 +1133,11 @@
         </div>
 
         <div class="sidebar-footer">
-            <button class="btn-exit-alert" onclick="triggerExitAlert()">AVÍS SORTIDA</button>
             <div class="clock-mini" id="side-clock">--:--</div>
         </div>
     </aside>
 
     <main class="content">
-        <div class="exit-banner" id="exit-banner" role="alert">
-            <div>
-                <div class="exit-banner-text" id="exit-banner-msg">Han sortit</div>
-                <div class="exit-banner-sub" id="exit-banner-time"></div>
-            </div>
-            <button type="button" class="btn-dismiss-alert" onclick="dismissExitAlert()">Tancar</button>
-        </div>
-
         <section id="view-home" class="view-section">
             <div class="page-header">
                 <h1>CASAGROGA</h1>
@@ -1391,7 +1321,6 @@
     <script>
         const LOCAL_KEY = 'casagroga_compra_v2';
         const REIS_LOCAL_KEY = 'casagroga_reis_v1';
-        const ALERT_LOCAL_KEY = 'casagroga_exit_alert_v1';
 
         const REIS_PEOPLE = ['Papa', 'Mama', 'Teia', 'Guiu', 'Casa'];
 
@@ -1557,7 +1486,6 @@
         window.reisItems = loadLocalReis();
         window.firebaseSaveFn = null;
         window.firebaseReisSaveFn = null;
-        window.firebaseAlertFn = null;
 
         let currentCalendarMode = 'MONTH';
         let calendarOffset = 0;
@@ -1614,49 +1542,6 @@
             }
             if (viewName === 'calendar') {
                 renderNativeCalendar();
-            }
-        }
-
-        function showExitAlertBanner(alertObj) {
-            if (!alertObj || !alertObj.timestamp) return;
-            const banner = document.getElementById('exit-banner');
-            const msgEl = document.getElementById('exit-banner-msg');
-            const timeEl = document.getElementById('exit-banner-time');
-            if (!banner || !msgEl || !timeEl) return;
-
-            const d = new Date(alertObj.timestamp);
-            const hora = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-            msgEl.textContent = 'Han sortit';
-            timeEl.textContent = `Avís silenciós · ${hora}`;
-            banner.classList.add('visible');
-        }
-
-        window.applyRemoteAlert = function(alertObj) {
-            if (!alertObj || !alertObj.timestamp) return;
-            const lastDismissed = parseInt(sessionStorage.getItem('casagroga_dismissed_alert') || '0', 10);
-            if (alertObj.timestamp > lastDismissed) {
-                showExitAlertBanner(alertObj);
-            }
-        };
-
-        function dismissExitAlert() {
-            const banner = document.getElementById('exit-banner');
-            if (banner) banner.classList.remove('visible');
-            sessionStorage.setItem('casagroga_dismissed_alert', String(Date.now()));
-        }
-
-        function triggerExitAlert() {
-            const nowTs = Date.now();
-            const payload = {
-                message: 'Han sortit',
-                timestamp: nowTs
-            };
-            try {
-                localStorage.setItem(ALERT_LOCAL_KEY, JSON.stringify(payload));
-            } catch (e) {}
-            showExitAlertBanner(payload);
-            if (typeof window.firebaseAlertFn === 'function') {
-                window.firebaseAlertFn(payload);
             }
         }
 
@@ -2260,7 +2145,6 @@
             const db = getDatabase(app);
             const shoppingRef = ref(db, 'shoppingList');
             const reisRef = ref(db, 'reisGifts');
-            const alertRef = ref(db, 'exitAlert');
 
             window.firebaseSaveFn = function(items) {
                 set(shoppingRef, items).catch(err => console.error('Error guardant a Firebase:', err));
@@ -2268,10 +2152,6 @@
 
             window.firebaseReisSaveFn = function(gifts) {
                 set(reisRef, gifts).catch(err => console.error('Error guardant regals a Firebase:', err));
-            };
-
-            window.firebaseAlertFn = function(alertPayload) {
-                set(alertRef, alertPayload).catch(err => console.error('Error enviant avís a Firebase:', err));
             };
 
             onValue(shoppingRef, (snapshot) => {
@@ -2288,14 +2168,6 @@
                 }
             }, (err) => {
                 console.error('Error llegint regals a Firebase:', err);
-            });
-
-            onValue(alertRef, (snapshot) => {
-                if (typeof window.applyRemoteAlert === 'function') {
-                    window.applyRemoteAlert(snapshot.val());
-                }
-            }, (err) => {
-                console.error('Error llegint avís Firebase:', err);
             });
 
             registerPushSubscription(db, ref, set).catch(err => console.warn('Push no activat:', err));
