@@ -1244,7 +1244,7 @@
         const REIS_UNLOCK_SESSION_KEY = 'casagroga_reis_unlocked_v1';
 
         // Digest SHA-256 en hexadecima per no desar la clau en text pla
-        const REIS_KEY_SHA256 = '2aa596a3880f2e1f1c1b86d429873d7c3f01c8815be4b946a881362aa43f4889';
+        const REIS_KEY_SHA256 = 'a1f02186e2b4540f55c509665c0a3e8b55d6919136773f33765066d0217f8d38';
 
         const REIS_PEOPLE = ['Papa', 'Mama', 'Teia', 'Guiu', 'Casa'];
 
@@ -1272,9 +1272,9 @@
             { id: 'neteja', name: 'Neteja', icon: '🧼', category: 'Neteja i llar' }
         ];
 
-        function sha256FallbackHex(str) {
+        function sha256Hex(plainText) {
             function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
-            const utf8 = unescape(encodeURIComponent(String(str)));
+            const utf8 = unescape(encodeURIComponent(String(plainText)));
             const words = [];
             for (let i = 0; i < utf8.length; i += 4) {
                 words[i >> 2] =
@@ -1330,20 +1330,6 @@
                 .join('');
         }
 
-        async function sha256Hex(plainText) {
-            const text = String(plainText);
-            if (window.crypto && window.crypto.subtle && window.isSecureContext) {
-                try {
-                    const encoder = new TextEncoder();
-                    const data = encoder.encode(text);
-                    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-                    const hashArray = Array.from(new Uint8Array(hashBuffer));
-                    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-                } catch (e) {}
-            }
-            return sha256FallbackHex(text);
-        }
-
         function isReisUnlocked() {
             return sessionStorage.getItem(REIS_UNLOCK_SESSION_KEY) === '1';
         }
@@ -1369,14 +1355,14 @@
             switchView('shopping');
         }
 
-        async function submitReisAuth(event) {
+        function submitReisAuth(event) {
             event.preventDefault();
             const input = document.getElementById('reis-pass-input');
             const errEl = document.getElementById('reis-auth-error');
             if (!input) return;
 
-            const candidate = input.value;
-            const digest = await sha256Hex(candidate);
+            const candidate = input.value.trim().toLowerCase();
+            const digest = sha256Hex(candidate);
 
             if (digest === REIS_KEY_SHA256) {
                 sessionStorage.setItem(REIS_UNLOCK_SESSION_KEY, '1');
