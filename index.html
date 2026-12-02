@@ -193,14 +193,6 @@
             color: var(--text-muted);
         }
 
-        .calendar-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
         .mode-switch {
             display: inline-flex;
             background-color: var(--tile-bg);
@@ -244,114 +236,6 @@
 
         .btn-secondary-design:hover {
             border-color: var(--groga);
-        }
-
-        .calendar-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 20px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .cal-period-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .cal-period-title {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .cal-nav-group {
-            display: flex;
-            gap: 8px;
-        }
-
-        .cal-grid-month {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 8px;
-        }
-
-        .cal-weekday {
-            text-align: center;
-            font-size: 0.74rem;
-            font-weight: 800;
-            color: var(--text-muted);
-            padding: 4px 0;
-        }
-
-        .cal-day-cell {
-            background-color: var(--tile-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 8px;
-            min-height: 78px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .cal-day-cell.today {
-            border-color: var(--groga);
-            background-color: var(--groga-soft);
-        }
-
-        .cal-day-num {
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .cal-event-pill {
-            background-color: var(--card-bg);
-            border-left: 3px solid var(--olive);
-            border-radius: 6px;
-            padding: 3px 6px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-
-        .cal-list-view {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .cal-event-row {
-            background-color: var(--tile-bg);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--groga);
-            border-radius: 12px;
-            padding: 12px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .cal-event-title {
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .cal-event-meta {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
         }
 
         .shopping-layout {
@@ -1013,6 +897,62 @@
             font-weight: 600;
         }
 
+        /* Modal clau de pas REIS */
+        .auth-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(24, 22, 19, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 60;
+        }
+
+        .auth-modal-backdrop.open {
+            display: flex;
+        }
+
+        .auth-modal-card {
+            width: 100%;
+            max-width: 390px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .auth-modal-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .auth-modal-sub {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .auth-error-msg {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--rust);
+            min-height: 18px;
+        }
+
+        .auth-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
         @media (max-width: 1024px) {
             .everyday-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -1104,14 +1044,6 @@
             .btn-add-sporadic {
                 padding: 12px 16px;
             }
-
-            .cal-grid-month {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .cal-weekday {
-                display: none;
-            }
         }
     </style>
 </head>
@@ -1124,11 +1056,10 @@
                 <span class="brand-tagline">Família i supermercat</span>
             </div>
             <nav class="nav-list" aria-label="Navegació principal">
-                <button class="nav-btn" data-view="home" onclick="switchView('home')">INICI</button>
-                <button class="nav-btn active" data-view="shopping" onclick="switchView('shopping')">COMPRAR</button>
-                <button class="nav-btn super-mode" data-view="supermarket" onclick="switchView('supermarket')">LLISTA COMPRA</button>
-                <button class="nav-btn" data-view="reis" onclick="switchView('reis')">REIS</button>
-                <button class="nav-btn" data-view="calendar" onclick="switchView('calendar')">CALENDARI</button>
+                <button type="button" class="nav-btn" data-view="home" onclick="switchView('home')">INICI</button>
+                <button type="button" class="nav-btn active" data-view="shopping" onclick="switchView('shopping')">COMPRAR</button>
+                <button type="button" class="nav-btn super-mode" data-view="supermarket" onclick="switchView('supermarket')">LLISTA COMPRA</button>
+                <button type="button" class="nav-btn" data-view="reis" onclick="switchView('reis')">REIS 🔒</button>
             </nav>
         </div>
 
@@ -1144,7 +1075,7 @@
                 <span>Panell familiar</span>
             </div>
             <div class="placeholder-note">
-                Prem <strong>COMPRAR</strong> per sumar productes d'un toc, <strong>LLISTA COMPRA</strong> per recórrer el supermercat ordenada per tipus de producte, <strong>REIS</strong> per guardar links i regals, o <strong>CALENDARI</strong> per veure els esdeveniments.
+                Prem <strong>COMPRAR</strong> per sumar productes d'un toc, <strong>LLISTA COMPRA</strong> per recórrer el supermercat ordenada per tipus de producte, o <strong>REIS</strong> per guardar links i regals.
             </div>
         </section>
 
@@ -1202,7 +1133,10 @@
         <section id="view-reis" class="view-section">
             <div class="page-header">
                 <h1>REIS</h1>
-                <span id="reis-summary">0 / 0 comprats</span>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span id="reis-summary">0 / 0 comprats</span>
+                    <button type="button" class="btn-secondary-design" onclick="lockReisAccess()">Bloquejar</button>
+                </div>
             </div>
 
             <div class="panel">
@@ -1280,47 +1214,37 @@
 
             <div class="reis-list" id="reis-list"></div>
         </section>
-
-        <section id="view-calendar" class="view-section">
-            <div class="page-header">
-                <h1>CALENDARI</h1>
-                <span>Només visualització</span>
-            </div>
-
-            <div class="calendar-toolbar">
-                <div class="mode-switch" role="group" aria-label="Vista del calendari">
-                    <button type="button" class="mode-btn" data-mode="DAY" onclick="setCalendarMode('DAY')">Dia</button>
-                    <button type="button" class="mode-btn" data-mode="WEEK" onclick="setCalendarMode('WEEK')">Setmana</button>
-                    <button type="button" class="mode-btn active" data-mode="MONTH" onclick="setCalendarMode('MONTH')">Mensual</button>
-                </div>
-
-                <a
-                    class="btn-secondary-design"
-                    href="https://calendar.google.com/calendar/u/0/r"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Obrir Google Calendar
-                </a>
-            </div>
-
-            <div class="calendar-card">
-                <div class="cal-period-header">
-                    <div class="cal-period-title" id="cal-period-title">Esdeveniments familiars</div>
-                    <div class="cal-nav-group">
-                        <button type="button" class="btn-secondary-design" onclick="shiftCalendar(-1)">Anterior</button>
-                        <button type="button" class="btn-secondary-design" onclick="resetCalendarToday()">Avui</button>
-                        <button type="button" class="btn-secondary-design" onclick="shiftCalendar(1)">Següent</button>
-                    </div>
-                </div>
-                <div id="cal-body"></div>
-            </div>
-        </section>
     </main>
+
+    <!-- Modal contrasenya REIS -->
+    <div class="auth-modal-backdrop" id="reis-auth-modal" role="dialog" aria-modal="true" aria-labelledby="reis-auth-title">
+        <div class="auth-modal-card">
+            <div class="auth-modal-title" id="reis-auth-title">Accés a REIS</div>
+            <div class="auth-modal-sub">Introdueix la clau de pas per obrir la llista de regals.</div>
+            <form onsubmit="submitReisAuth(event)" style="display:flex; flex-direction:column; gap:10px;">
+                <input
+                    type="password"
+                    id="reis-pass-input"
+                    class="reis-input"
+                    placeholder="Clau de pas..."
+                    autocomplete="off"
+                >
+                <div class="auth-error-msg" id="reis-auth-error"></div>
+                <div class="auth-modal-actions">
+                    <button type="button" class="btn-secondary-design" onclick="closeReisAuthModal()">Cancel·lar</button>
+                    <button type="submit" class="btn-add-sporadic" style="padding:10px 16px; min-height:0; font-size:0.82rem;">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <script>
         const LOCAL_KEY = 'casagroga_compra_v2';
         const REIS_LOCAL_KEY = 'casagroga_reis_v1';
+        const REIS_UNLOCK_SESSION_KEY = 'casagroga_reis_unlocked_v1';
+
+        // Digest SHA-256 en hexadecima per no desar la clau en text pla
+        const REIS_KEY_SHA256 = '49807c07b517f0b17739f7e102696c4fe9e3f52ca49a5d328246bc06d0cb2958';
 
         const REIS_PEOPLE = ['Papa', 'Mama', 'Teia', 'Guiu', 'Casa'];
 
@@ -1348,12 +1272,58 @@
             { id: 'neteja', name: 'Neteja', icon: '🧼', category: 'Neteja i llar' }
         ];
 
-        const sampleFamilyEvents = [
-            { dayOffset: 0, time: '18:00', title: 'Sopar familiar a casa', tag: 'Família' },
-            { dayOffset: 1, time: '17:30', title: 'Entrenament i extraescolars', tag: 'Agenda' },
-            { dayOffset: 3, time: '10:00', title: 'Compra setmanal i sortida', tag: 'Casa' },
-            { dayOffset: 5, time: '11:30', title: 'Trobada / activitat de cap de setmana', tag: 'Família' }
-        ];
+        async function sha256Hex(plainText) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(String(plainText));
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function isReisUnlocked() {
+            return sessionStorage.getItem(REIS_UNLOCK_SESSION_KEY) === '1';
+        }
+
+        function openReisAuthModal() {
+            const modal = document.getElementById('reis-auth-modal');
+            const input = document.getElementById('reis-pass-input');
+            const errEl = document.getElementById('reis-auth-error');
+            if (!modal || !input) return;
+            input.value = '';
+            if (errEl) errEl.textContent = '';
+            modal.classList.add('open');
+            setTimeout(() => input.focus(), 40);
+        }
+
+        function closeReisAuthModal() {
+            const modal = document.getElementById('reis-auth-modal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        function lockReisAccess() {
+            sessionStorage.removeItem(REIS_UNLOCK_SESSION_KEY);
+            switchView('shopping');
+        }
+
+        async function submitReisAuth(event) {
+            event.preventDefault();
+            const input = document.getElementById('reis-pass-input');
+            const errEl = document.getElementById('reis-auth-error');
+            if (!input) return;
+
+            const candidate = input.value;
+            const digest = await sha256Hex(candidate);
+
+            if (digest === REIS_KEY_SHA256) {
+                sessionStorage.setItem(REIS_UNLOCK_SESSION_KEY, '1');
+                input.value = '';
+                if (errEl) errEl.textContent = '';
+                closeReisAuthModal();
+                activateView('reis');
+            } else if (errEl) {
+                errEl.textContent = 'Clau de pas incorrecta.';
+            }
+        }
 
         function guessCategory(name) {
             const found = everydayProducts.find(p => p.name.toLowerCase() === String(name).toLowerCase());
@@ -1487,8 +1457,6 @@
         window.firebaseSaveFn = null;
         window.firebaseReisSaveFn = null;
 
-        let currentCalendarMode = 'MONTH';
-        let calendarOffset = 0;
         let currentReisFilter = 'Tots';
         let currentReisStatusFilter = 'all';
         let editingReisId = null;
@@ -1527,7 +1495,7 @@
             renderSupermarketGroups();
         }
 
-        function switchView(viewName) {
+        function activateView(viewName) {
             document.querySelectorAll('.view-section').forEach(sec => {
                 sec.classList.toggle('active', sec.id === `view-${viewName}`);
             });
@@ -1540,9 +1508,18 @@
             if (viewName === 'reis') {
                 renderReisList();
             }
-            if (viewName === 'calendar') {
-                renderNativeCalendar();
+        }
+
+        function switchView(viewName) {
+            if (viewName === 'reis') {
+                if (!isReisUnlocked()) {
+                    openReisAuthModal();
+                    return;
+                }
+            } else {
+                closeReisAuthModal();
             }
+            activateView(viewName);
         }
 
         function updateClock() {
@@ -1976,112 +1953,6 @@
             });
         }
 
-        function setCalendarMode(mode) {
-            currentCalendarMode = mode;
-            document.querySelectorAll('.mode-btn[data-mode]').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.mode === mode);
-            });
-            renderNativeCalendar();
-        }
-
-        function shiftCalendar(delta) {
-            calendarOffset += delta;
-            renderNativeCalendar();
-        }
-
-        function resetCalendarToday() {
-            calendarOffset = 0;
-            renderNativeCalendar();
-        }
-
-        function renderNativeCalendar() {
-            const body = document.getElementById('cal-body');
-            const titleEl = document.getElementById('cal-period-title');
-            if (!body || !titleEl) return;
-
-            const base = new Date();
-            const weekdayNames = ['Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds', 'Dg'];
-
-            if (currentCalendarMode === 'DAY') {
-                const target = new Date(base.getFullYear(), base.getMonth(), base.getDate() + calendarOffset);
-                titleEl.textContent = target.toLocaleDateString('ca-ES', {
-                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-                });
-                const eventsForDay = sampleFamilyEvents.filter(ev => ev.dayOffset === calendarOffset);
-                if (eventsForDay.length === 0) {
-                    body.innerHTML = '<div class="empty-state">Cap esdeveniment programat per a aquest dia.</div>';
-                } else {
-                    body.innerHTML = `<div class="cal-list-view">${eventsForDay.map(ev => `
-                        <div class="cal-event-row">
-                            <div>
-                                <div class="cal-event-title">${escapeHtml(ev.title)}</div>
-                                <div class="cal-event-meta">${escapeHtml(ev.time)} · ${escapeHtml(ev.tag)}</div>
-                            </div>
-                        </div>
-                    `).join('')}</div>`;
-                }
-                return;
-            }
-
-            if (currentCalendarMode === 'WEEK') {
-                const startWeek = new Date(base.getFullYear(), base.getMonth(), base.getDate() + calendarOffset * 7);
-                const endWeek = new Date(startWeek.getFullYear(), startWeek.getMonth(), startWeek.getDate() + 6);
-                titleEl.textContent = `${startWeek.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' })} – ${endWeek.toLocaleDateString('ca-ES', { day: 'numeric', month: 'short', year: 'numeric' })}`;
-
-                let html = '<div class="cal-list-view">';
-                for (let i = 0; i < 7; i++) {
-                    const d = new Date(startWeek.getFullYear(), startWeek.getMonth(), startWeek.getDate() + i);
-                    const offsetFromToday = Math.round((d - new Date(base.getFullYear(), base.getMonth(), base.getDate())) / 86400000);
-                    const evs = sampleFamilyEvents.filter(ev => ev.dayOffset === offsetFromToday);
-                    html += `
-                        <div class="cal-event-row">
-                            <div>
-                                <div class="cal-event-title">${d.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'short' })}</div>
-                                <div class="cal-event-meta">${evs.length ? evs.map(e => `${e.time} · ${e.title}`).join(' | ') : 'Sense esdeveniments'}</div>
-                            </div>
-                        </div>
-                    `;
-                }
-                html += '</div>';
-                body.innerHTML = html;
-                return;
-            }
-
-            const viewMonth = new Date(base.getFullYear(), base.getMonth() + calendarOffset, 1);
-            titleEl.textContent = viewMonth.toLocaleDateString('ca-ES', { month: 'long', year: 'numeric' });
-            const year = viewMonth.getFullYear();
-            const month = viewMonth.getMonth();
-            const firstWeekday = (viewMonth.getDay() + 6) % 7;
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-            let gridHtml = '<div class="cal-grid-month">';
-            weekdayNames.forEach(w => {
-                gridHtml += `<div class="cal-weekday">${w}</div>`;
-            });
-
-            for (let empty = 0; empty < firstWeekday; empty++) {
-                gridHtml += '<div class="cal-day-cell" style="opacity:0.35;"></div>';
-            }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const cellDate = new Date(year, month, day);
-                const todayMid = new Date(base.getFullYear(), base.getMonth(), base.getDate());
-                const offsetFromToday = Math.round((cellDate - todayMid) / 86400000);
-                const isToday = offsetFromToday === 0;
-                const dayEvents = sampleFamilyEvents.filter(ev => ev.dayOffset === offsetFromToday);
-
-                gridHtml += `
-                    <div class="cal-day-cell${isToday ? ' today' : ''}">
-                        <span class="cal-day-num">${day}</span>
-                        ${dayEvents.map(ev => `<span class="cal-event-pill">${escapeHtml(ev.time)} ${escapeHtml(ev.title)}</span>`).join('')}
-                    </div>
-                `;
-            }
-
-            gridHtml += '</div>';
-            body.innerHTML = gridHtml;
-        }
-
         function escapeHtml(text) {
             return String(text)
                 .replace(/&/g, '&amp;')
@@ -2092,7 +1963,6 @@
 
         renderAllLists();
         renderReisList();
-        renderNativeCalendar();
         updateClock();
         setInterval(updateClock, 1000);
     </script>
