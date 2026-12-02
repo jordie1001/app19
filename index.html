@@ -679,7 +679,73 @@
             color: var(--text-muted);
         }
 
-        /* Apartat REIS */
+        /* Apartat REIS: diferenciació clara entre Zona 1 (Alta) i Zona 2 (Llistat de regals entrats) */
+        .reis-action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .reis-new-zone {
+            background-color: var(--card-bg);
+            border: 2px solid var(--groga);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .reis-new-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .reis-zone-badge-new {
+            background-color: var(--groga);
+            color: #1f1c16;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .reis-catalog-zone {
+            background-color: var(--tile-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .reis-catalog-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .reis-zone-badge-list {
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
         .reis-form-top {
             display: grid;
             grid-template-columns: 140px 1.3fr 1.2fr;
@@ -807,7 +873,7 @@
         .reis-card.person-casa { border-left-color: var(--person-casa-border); }
 
         .reis-card.bought {
-            background-color: var(--tile-bg);
+            background-color: #f8f7f3;
             opacity: 0.78;
         }
 
@@ -983,17 +1049,39 @@
         .reis-edit-box {
             width: 100%;
             margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px dashed var(--border-color);
+            padding: 14px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
-        .reis-edit-row {
+        .reis-edit-grid {
             display: grid;
-            grid-template-columns: 140px 1.2fr 1.1fr;
+            grid-template-columns: 145px 1.3fr 1.2fr;
             gap: 8px;
+        }
+
+        .reis-edit-links-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .reis-edit-links-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .reis-edit-link-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
         }
 
         .empty-state {
@@ -1021,7 +1109,7 @@
                 grid-template-columns: 1fr;
             }
             .reis-form-top,
-            .reis-edit-row {
+            .reis-edit-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -1205,8 +1293,28 @@
                 <span id="reis-summary">0 / 0 comprats</span>
             </div>
 
-            <div class="panel">
-                <div class="panel-title">Afegir regal i links</div>
+            <!-- Botons per mostrar els camps de REIS (ocult per defecte) -->
+            <div class="reis-action-bar">
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="btn-add-sporadic" id="btn-toggle-new-reis" onclick="toggleReisNewPanel()">
+                        + Nou regal
+                    </button>
+                    <button type="button" class="btn-secondary-design" id="btn-toggle-list-reis" onclick="toggleReisListPanel()">
+                        Veure regals entrats
+                    </button>
+                </div>
+            </div>
+
+            <!-- APARTAT 1: Entrada de nous elements -->
+            <div class="reis-new-zone" id="reis-new-panel" style="display:none;">
+                <div class="reis-new-header">
+                    <div>
+                        <div class="panel-title" style="margin-bottom:2px;">Entrada de nou regal</div>
+                        <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Afegeix destinatari, nom, qui el regala i links</span>
+                    </div>
+                    <span class="reis-zone-badge-new">Nou element</span>
+                </div>
+
                 <form onsubmit="handleReisSubmit(event)">
                     <div class="reis-form-top">
                         <select id="reis-person-select" class="reis-select" aria-label="Destinatari">
@@ -1261,24 +1369,35 @@
                 </form>
             </div>
 
-            <div class="reis-filter-bar">
-                <div class="mode-switch" role="group" aria-label="Filtrar per persona">
-                    <button type="button" class="mode-btn active" data-reis-filter="Tots" onclick="setReisFilter('Tots')">Tots</button>
-                    <button type="button" class="mode-btn" data-reis-filter="Papa" onclick="setReisFilter('Papa')">Papa</button>
-                    <button type="button" class="mode-btn" data-reis-filter="Mama" onclick="setReisFilter('Mama')">Mama</button>
-                    <button type="button" class="mode-btn" data-reis-filter="Teia" onclick="setReisFilter('Teia')">Teia</button>
-                    <button type="button" class="mode-btn" data-reis-filter="Guiu" onclick="setReisFilter('Guiu')">Guiu</button>
-                    <button type="button" class="mode-btn" data-reis-filter="Casa" onclick="setReisFilter('Casa')">Casa</button>
+            <!-- APARTAT 2: Zona on hi ha tots els camps entrats -->
+            <div class="reis-catalog-zone" id="reis-list-panel" style="display:none;">
+                <div class="reis-catalog-header">
+                    <div>
+                        <div class="panel-title" style="margin-bottom:2px;">Regals entrats</div>
+                        <span style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Consulta, filtra o edita qualsevol regal desat</span>
+                    </div>
+                    <span class="reis-zone-badge-list">Llistat de regals</span>
                 </div>
 
-                <div class="mode-switch" role="group" aria-label="Filtrar per estat">
-                    <button type="button" class="mode-btn active" data-reis-status="all" onclick="setReisStatusFilter('all')">Tots</button>
-                    <button type="button" class="mode-btn" data-reis-status="pending" onclick="setReisStatusFilter('pending')">Pendents</button>
-                    <button type="button" class="mode-btn" data-reis-status="bought" onclick="setReisStatusFilter('bought')">Comprats</button>
+                <div class="reis-filter-bar">
+                    <div class="mode-switch" role="group" aria-label="Filtrar per persona">
+                        <button type="button" class="mode-btn active" data-reis-filter="Tots" onclick="setReisFilter('Tots')">Tots</button>
+                        <button type="button" class="mode-btn" data-reis-filter="Papa" onclick="setReisFilter('Papa')">Papa</button>
+                        <button type="button" class="mode-btn" data-reis-filter="Mama" onclick="setReisFilter('Mama')">Mama</button>
+                        <button type="button" class="mode-btn" data-reis-filter="Teia" onclick="setReisFilter('Teia')">Teia</button>
+                        <button type="button" class="mode-btn" data-reis-filter="Guiu" onclick="setReisFilter('Guiu')">Guiu</button>
+                        <button type="button" class="mode-btn" data-reis-filter="Casa" onclick="setReisFilter('Casa')">Casa</button>
+                    </div>
+
+                    <div class="mode-switch" role="group" aria-label="Filtrar per estat">
+                        <button type="button" class="mode-btn active" data-reis-status="all" onclick="setReisStatusFilter('all')">Tots</button>
+                        <button type="button" class="mode-btn" data-reis-status="pending" onclick="setReisStatusFilter('pending')">Pendents</button>
+                        <button type="button" class="mode-btn" data-reis-status="bought" onclick="setReisStatusFilter('bought')">Comprats</button>
+                    </div>
                 </div>
+
+                <div class="reis-list" id="reis-list"></div>
             </div>
-
-            <div class="reis-list" id="reis-list"></div>
         </section>
 
         <section id="view-calendar" class="view-section">
@@ -1492,6 +1611,9 @@
         let currentReisFilter = 'Tots';
         let currentReisStatusFilter = 'all';
         let editingReisId = null;
+        let editDraftUrls = [];
+        let reisNewOpen = false;
+        let reisListOpen = false;
 
         window.applyRemoteItems = function(raw) {
             window.shoppingItems = normalizeItems(raw);
@@ -1527,6 +1649,36 @@
             renderSupermarketGroups();
         }
 
+        function syncReisPanelsVisibility() {
+            const newPanel = document.getElementById('reis-new-panel');
+            const listPanel = document.getElementById('reis-list-panel');
+            const btnNew = document.getElementById('btn-toggle-new-reis');
+            const btnList = document.getElementById('btn-toggle-list-reis');
+
+            if (newPanel) newPanel.style.display = reisNewOpen ? 'block' : 'none';
+            if (listPanel) listPanel.style.display = reisListOpen ? 'flex' : 'none';
+
+            if (btnNew) {
+                btnNew.textContent = reisNewOpen ? 'Amagar nou regal' : '+ Nou regal';
+            }
+            if (btnList) {
+                btnList.textContent = reisListOpen ? 'Amagar regals entrats' : 'Veure regals entrats';
+            }
+        }
+
+        function toggleReisNewPanel() {
+            reisNewOpen = !reisNewOpen;
+            syncReisPanelsVisibility();
+        }
+
+        function toggleReisListPanel() {
+            reisListOpen = !reisListOpen;
+            syncReisPanelsVisibility();
+            if (reisListOpen) {
+                renderReisList();
+            }
+        }
+
         function switchView(viewName) {
             if (viewName === 'reis') {
                 const key = prompt('Clau de pas per a REIS:');
@@ -1545,7 +1697,12 @@
                 renderSupermarketGroups();
             }
             if (viewName === 'reis') {
-                renderReisList();
+                reisNewOpen = false;
+                reisListOpen = false;
+                editingReisId = null;
+                editDraftUrls = [];
+                syncReisPanelsVisibility();
+                renderReisSummaryOnly();
             }
             if (viewName === 'calendar') {
                 renderNativeCalendar();
@@ -1809,6 +1966,8 @@
             titleEl.value = '';
             giverEl.value = '';
             resetReisLinkFields();
+            reisListOpen = true;
+            syncReisPanelsVisibility();
             persistReis();
         }
 
@@ -1835,8 +1994,40 @@
             persistReis();
         }
 
+        function snapshotEditDraftFromDom(id) {
+            const fields = Array.from(document.querySelectorAll(`[data-edit-link-id="${id}"]`));
+            if (fields.length > 0) {
+                editDraftUrls = fields.map(el => el.value);
+            }
+        }
+
         function startEditReis(id) {
-            editingReisId = editingReisId === id ? null : id;
+            if (editingReisId === id) {
+                editingReisId = null;
+                editDraftUrls = [];
+            } else {
+                const item = window.reisItems.find(x => x.id === id);
+                editingReisId = id;
+                editDraftUrls = item && Array.isArray(item.urls) && item.urls.length > 0
+                    ? [...item.urls]
+                    : [''];
+            }
+            renderReisList();
+        }
+
+        function addEditLinkRow(id) {
+            snapshotEditDraftFromDom(id);
+            editDraftUrls.push('');
+            renderReisList();
+        }
+
+        function removeEditLinkRow(id, linkIdx) {
+            snapshotEditDraftFromDom(id);
+            if (editDraftUrls.length > 1) {
+                editDraftUrls.splice(linkIdx, 1);
+            } else {
+                editDraftUrls = [''];
+            }
             renderReisList();
         }
 
@@ -1847,12 +2038,13 @@
             const personEl = document.getElementById(`edit-person-${id}`);
             const titleEl = document.getElementById(`edit-title-${id}`);
             const giverEl = document.getElementById(`edit-giver-${id}`);
-            const urlsEl = document.getElementById(`edit-urls-${id}`);
+            const boughtEl = document.getElementById(`edit-bought-${id}`);
+            const linkInputs = Array.from(document.querySelectorAll(`[data-edit-link-id="${id}"]`));
 
             const nextPerson = personEl && REIS_PEOPLE.includes(personEl.value) ? personEl.value : item.person;
             const nextTitle = titleEl ? titleEl.value.trim() : item.title;
             const nextGiver = giverEl ? giverEl.value.trim() : item.giver;
-            const nextUrls = urlsEl ? parseUrlsFromListOrText(urlsEl.value) : item.urls;
+            const nextUrls = parseUrlsFromListOrText(linkInputs.map(el => el.value));
 
             if (!nextTitle && nextUrls.length === 0) return;
 
@@ -1860,27 +2052,42 @@
             item.title = nextTitle || nextUrls[0];
             item.giver = nextGiver;
             item.urls = nextUrls;
+            if (boughtEl) {
+                item.bought = boughtEl.value === 'bought';
+            }
+
             editingReisId = null;
+            editDraftUrls = [];
             persistReis();
         }
 
         function deleteReisItem(id) {
-            if (editingReisId === id) editingReisId = null;
+            if (editingReisId === id) {
+                editingReisId = null;
+                editDraftUrls = [];
+            }
             window.reisItems = window.reisItems.filter(x => x.id !== id);
             persistReis();
         }
 
-        function renderReisList() {
-            const listEl = document.getElementById('reis-list');
+        function renderReisSummaryOnly() {
             const summaryEl = document.getElementById('reis-summary');
-            if (!listEl || !summaryEl) return;
+            if (!summaryEl) return;
+            const scopedByPerson = currentReisFilter === 'Tots'
+                ? window.reisItems
+                : window.reisItems.filter(x => x.person === currentReisFilter);
+            const boughtCount = scopedByPerson.filter(x => x.bought).length;
+            summaryEl.textContent = `${boughtCount} / ${scopedByPerson.length} comprats`;
+        }
+
+        function renderReisList() {
+            renderReisSummaryOnly();
+            const listEl = document.getElementById('reis-list');
+            if (!listEl) return;
 
             const scopedByPerson = currentReisFilter === 'Tots'
                 ? window.reisItems
                 : window.reisItems.filter(x => x.person === currentReisFilter);
-
-            const boughtCount = scopedByPerson.filter(x => x.bought).length;
-            summaryEl.textContent = `${boughtCount} / ${scopedByPerson.length} comprats`;
 
             const filtered = scopedByPerson.filter(x => {
                 if (currentReisStatusFilter === 'pending') return !x.bought;
@@ -1889,7 +2096,7 @@
             });
 
             if (filtered.length === 0) {
-                listEl.innerHTML = '<div class="empty-state">Cap regal per mostrar amb aquest filtre. Afegeix-ne un a dalt.</div>';
+                listEl.innerHTML = '<div class="empty-state">Cap regal per mostrar amb aquest filtre.</div>';
                 return;
             }
 
@@ -1915,11 +2122,14 @@
                     : '';
 
                 const isEditing = editingReisId === item.id;
+                const draftList = editDraftUrls.length > 0 ? editDraftUrls : [''];
+
                 const editBoxHtml = isEditing
                     ? `<div class="reis-edit-box">
-                        <div class="reis-edit-row">
-                            <select id="edit-person-${escapeHtml(item.id)}" class="reis-select" aria-label="Editar destinatari">
-                                ${REIS_PEOPLE.map(p => `<option value="${p}"${p === item.person ? ' selected' : ''}>${p}</option>`).join('')}
+                        <div class="panel-title" style="margin-bottom:0;">Edició completa del regal</div>
+                        <div class="reis-edit-grid">
+                            <select id="edit-person-${escapeHtml(item.id)}" class="reis-select" aria-label="Adjudicar a">
+                                ${REIS_PEOPLE.map(p => `<option value="${p}"${p === item.person ? ' selected' : ''}>Per a: ${p}</option>`).join('')}
                             </select>
                             <input
                                 type="text"
@@ -1936,14 +2146,35 @@
                                 placeholder="Qui el regala..."
                             >
                         </div>
-                        <input
-                            type="text"
-                            id="edit-urls-${escapeHtml(item.id)}"
-                            class="reis-input"
-                            value="${escapeHtml(urls.join(', '))}"
-                            placeholder="Links separats per coma..."
-                        >
-                        <div style="display:flex; gap:8px; justify-content:flex-end;">
+
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <span class="reis-quick-label">Estat:</span>
+                            <select id="edit-bought-${escapeHtml(item.id)}" class="reis-select" style="max-width:220px;" aria-label="Estat del regal">
+                                <option value="pending"${!item.bought ? ' selected' : ''}>Pendent de comprar</option>
+                                <option value="bought"${item.bought ? ' selected' : ''}>Comprat</option>
+                            </select>
+                        </div>
+
+                        <div class="reis-edit-links-wrap">
+                            <div class="reis-edit-links-head">
+                                <span class="reis-quick-label">Links del regal:</span>
+                                <button type="button" class="btn-secondary-design" onclick="addEditLinkRow('${escapeHtml(item.id)}')">+ Sumar link</button>
+                            </div>
+                            ${draftList.map((u, idx) => `
+                                <div class="reis-edit-link-row">
+                                    <input
+                                        type="text"
+                                        class="reis-input"
+                                        data-edit-link-id="${escapeHtml(item.id)}"
+                                        value="${escapeHtml(u)}"
+                                        placeholder="https://..."
+                                    >
+                                    <button type="button" class="btn-mini remove" onclick="removeEditLinkRow('${escapeHtml(item.id)}', ${idx})">Treure</button>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
                             <button type="button" class="btn-secondary-design" onclick="startEditReis('${escapeHtml(item.id)}')">Cancel·lar</button>
                             <button type="button" class="btn-add-sporadic" style="padding:8px 14px; min-height:0; font-size:0.8rem;" onclick="saveEditReis('${escapeHtml(item.id)}')">Desar canvis</button>
                         </div>
@@ -2098,7 +2329,8 @@
         }
 
         renderAllLists();
-        renderReisList();
+        syncReisPanelsVisibility();
+        renderReisSummaryOnly();
         renderNativeCalendar();
         updateClock();
         setInterval(updateClock, 1000);
@@ -2184,4 +2416,3 @@
     </script>
 </body>
 </html>
-```[cite: 2]
