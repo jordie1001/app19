@@ -1528,6 +1528,13 @@
         }
 
         function switchView(viewName) {
+            if (viewName === 'reis') {
+                const key = prompt('Clau de pas per a REIS:');
+                if (key !== 'di9') {
+                    if (key !== null) alert('Clau de pas incorrecta.');
+                    return;
+                }
+            }
             document.querySelectorAll('.view-section').forEach(sec => {
                 sec.classList.toggle('active', sec.id === `view-${viewName}`);
             });
@@ -2177,3 +2184,4 @@
     </script>
 </body>
 </html>
+```[cite: 2]
